@@ -179,11 +179,11 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
              se pela a trozos sin arrastrar las letras pequeñas. Sin selección se usa todo el diseño.",
         )
         .small()
-        .color(theme::CHROME_300),
+        .color(theme::chrome_300()),
     );
     ui.separator();
     let length = |ui: &mut Ui, label: &str, v: &mut f64, max: f64| {
-        ui.label(RichText::new(label).color(theme::CHROME_200));
+        ui.label(RichText::new(label).color(theme::chrome_200()));
         ui.horizontal(|ui| {
             ui.spacing_mut().slider_width = (ui.available_width() - 110.0).max(60.0);
             let mut d = unit.from_mm(*v);
@@ -227,14 +227,14 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     }
     ui.add_space(4.0);
     ui.separator();
-    ui.label(RichText::new("Capas de varios colores").color(theme::CHROME_100));
+    ui.label(RichText::new("Capas de varios colores").color(theme::chrome_100()));
     ui.label(
         RichText::new(
             "Añade las mismas dos cruces en cada color: al aplicar el vinil, haz coincidir las \
              cruces de una capa con las de la otra.",
         )
         .small()
-        .color(theme::CHROME_300),
+        .color(theme::chrome_300()),
     );
     if ui
         .add_enabled(

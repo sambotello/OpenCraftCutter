@@ -52,7 +52,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             )
         })
         .small()
-        .color(theme::CHROME_300),
+        .color(theme::chrome_300()),
     );
     if has_text {
         ui.label(
@@ -60,7 +60,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                 "Los textos se convierten en trazado al aplicar la operación. Fusionar un texto solo une las letras que se tocan.",
             )
             .small()
-            .color(egui::Color32::from_rgb(0xfb, 0xbf, 0x24)),
+            .color(theme::warn_strong()),
         );
     }
 

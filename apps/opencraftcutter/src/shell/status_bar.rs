@@ -15,13 +15,13 @@ pub fn status_bar(app: &mut OpenCraftCutterApp, ui: &mut egui::Ui) {
         .exact_size(24.0)
         .frame(
             Frame::NONE
-                .fill(theme::CHROME_900)
+                .fill(theme::chrome_900())
                 .inner_margin(egui::Margin::symmetric(10, 3)),
         )
         .show(ui, |ui| {
             ui.horizontal_centered(|ui| {
                 let unit = app.doc.page.unit;
-                let small = |t: String| RichText::new(t).small().color(theme::CHROME_300);
+                let small = |t: String| RichText::new(t).small().color(theme::chrome_300());
                 let cursor = app
                     .canvas
                     .cursor_mm
@@ -40,12 +40,12 @@ pub fn status_bar(app: &mut OpenCraftCutterApp, ui: &mut egui::Ui) {
                     ui.label(
                         RichText::new("Herramienta en desarrollo")
                             .small()
-                            .color(egui::Color32::from_rgb(0xfb, 0xbf, 0x24)),
+                            .color(theme::warn_strong()),
                     );
                 }
                 if let Some((msg, until)) = &app.toast {
                     if ctx.input(|i| i.time) < *until {
-                        ui.label(RichText::new(msg).small().color(theme::ACCENT));
+                        ui.label(RichText::new(msg).small().color(theme::accent_text()));
                         ctx.request_repaint_after(std::time::Duration::from_millis(500));
                     } else {
                         app.toast = None;

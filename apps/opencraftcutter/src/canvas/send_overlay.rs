@@ -48,7 +48,7 @@ pub fn draw(app: &OpenCraftCutterApp, painter: &Painter, stage: egui::Rect) {
             for (color, row) in rows.iter().filter(|(_, r)| r.enabled) {
                 let one = [(*color, row.clone())];
                 let c = if color.a == 0 {
-                    theme::CHROME_400
+                    theme::chrome_400()
                 } else {
                     Color32::from_rgb(color.r, color.g, color.b)
                 };
@@ -209,17 +209,17 @@ fn assign_button(
     } else {
         mi::ICON_FILTER_NONE
     };
-    let color = holder.map(holder_color).unwrap_or(theme::CHROME_200);
+    let color = holder.map(holder_color).unwrap_or(theme::chrome_200());
     let text = RichText::new(format!("{}  {label}", <&str>::from(icon))).color(if active {
         Color32::WHITE
     } else {
-        theme::CHROME_200
+        theme::chrome_200()
     });
     let mut b = egui::Button::new(text)
         .min_size(egui::vec2(250.0, 26.0))
         .stroke(Stroke::new(1.0, color));
     if active {
-        b = b.fill(color.gamma_multiply(0.55));
+        b = b.fill(color.gamma_multiply(theme::pick(0.55, 1.0)));
     }
     ui.add_enabled(enabled, b).clicked()
 }
@@ -243,7 +243,7 @@ pub fn assign_buttons(app: &mut OpenCraftCutterApp, ui: &mut Ui, stage: egui::Re
                     ui.label(
                         RichText::new("Selecciona objetos para elegir cómo se envían.")
                             .small()
-                            .color(theme::CHROME_300),
+                            .color(theme::chrome_300()),
                     );
                 }
                 for h in Holder::ALL {

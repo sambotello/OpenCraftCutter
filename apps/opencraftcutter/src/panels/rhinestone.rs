@@ -49,7 +49,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             "Genera círculos del tamaño de la piedra para cortar una plantilla."
         })
         .small()
-        .color(theme::CHROME_300),
+        .color(theme::chrome_300()),
     );
     section(ui, "Piedra");
     row(ui, "Tamaño", |ui| {

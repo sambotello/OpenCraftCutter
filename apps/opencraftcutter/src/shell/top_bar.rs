@@ -17,7 +17,7 @@ pub fn top_bar(app: &mut OpenCraftCutterApp, ui: &mut egui::Ui) {
         .exact_size(40.0)
         .frame(
             Frame::NONE
-                .fill(theme::CHROME_900)
+                .fill(theme::chrome_900())
                 .inner_margin(egui::Margin::symmetric(6, 4)),
         )
         .show(ui, |ui| {
@@ -121,9 +121,9 @@ pub fn top_bar(app: &mut OpenCraftCutterApp, ui: &mut egui::Ui) {
                     ] {
                         let active = app.workspace == ws;
                         let text = RichText::new(label).strong().size(12.0).color(if active {
-                            theme::CHROME_950
+                            theme::ON_ACCENT
                         } else {
-                            theme::CHROME_200
+                            theme::chrome_200()
                         });
                         let btn = egui::Button::new(text)
                             .min_size(egui::vec2(96.0, 32.0))

@@ -32,7 +32,7 @@ impl Default for Settings {
 
 fn slider(ui: &mut Ui, label: &str, enabled: bool, add: impl FnOnce(&mut Ui)) {
     ui.add_enabled_ui(enabled, |ui| {
-        ui.label(RichText::new(label).color(theme::CHROME_200));
+        ui.label(RichText::new(label).color(theme::chrome_200()));
         ui.horizontal(|ui| {
             ui.spacing_mut().slider_width = (ui.available_width() - 110.0).max(60.0);
             add(ui);
@@ -85,7 +85,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         ui.label(
             RichText::new("Selecciona una o más formas.")
                 .small()
-                .color(theme::CHROME_300),
+                .color(theme::chrome_300()),
         );
         st.inner = None;
     }
@@ -121,7 +121,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         });
         ui.add_enabled_ui(active, |ui| {
             ui.horizontal(|ui| {
-                ui.label(RichText::new("Vértice").color(theme::CHROME_200));
+                ui.label(RichText::new("Vértice").color(theme::chrome_200()));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     if ui
                         .add(egui::Button::selectable(st.round, mi::ICON_ROUNDED_CORNER.rich_text().size(20.0)).frame(true).min_size(EVec2::splat(34.0)))

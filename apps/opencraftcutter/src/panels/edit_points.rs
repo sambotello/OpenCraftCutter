@@ -148,7 +148,7 @@ pub fn run(app: &mut OpenCraftCutterApp, a: Action) {
 
 fn group(ui: &mut Ui, app: &mut OpenCraftCutterApp, actions: &[Action]) {
     egui::Frame::new()
-        .stroke(egui::Stroke::new(1.0, theme::CHROME_600))
+        .stroke(egui::Stroke::new(1.0, theme::chrome_600()))
         .corner_radius(6.0)
         .inner_margin(2.0)
         .show(ui, |ui| {
@@ -184,7 +184,7 @@ fn icon_button(ui: &mut Ui, icon: MaterialIcon, tip: &str, enabled: bool) -> boo
 }
 
 fn hint(ui: &mut Ui, text: &str) {
-    ui.label(RichText::new(text).small().color(theme::CHROME_400));
+    ui.label(RichText::new(text).small().color(theme::chrome_400()));
 }
 
 /// Campos X e Y del nodo principal, en la unidad de la página. Un arrastre o una edición
@@ -473,10 +473,10 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         (mi::ICON_GESTURE, "Nodos de Bézier", bezier),
     ] {
         ui.horizontal(|ui| {
-            ui.label(icon.rich_text().size(16.0).color(theme::CHROME_200));
-            ui.label(RichText::new(label).color(theme::CHROME_200));
+            ui.label(icon.rich_text().size(16.0).color(theme::chrome_200()));
+            ui.label(RichText::new(label).color(theme::chrome_200()));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                ui.label(RichText::new(v.to_string()).color(theme::CHROME_100));
+                ui.label(RichText::new(v.to_string()).color(theme::chrome_100()));
             });
         });
     }
@@ -484,7 +484,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         ui.label(
             RichText::new("Haz clic en una forma para editar sus puntos. Clic en la línea para añadir un nodo.")
                 .small()
-                .color(theme::CHROME_400),
+                .color(theme::chrome_400()),
         );
     }
 }

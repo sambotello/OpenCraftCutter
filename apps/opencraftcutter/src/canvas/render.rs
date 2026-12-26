@@ -961,7 +961,7 @@ fn draw_text(app: &OpenCraftCutterApp, painter: &Painter, vp: &Viewport, s: &Sha
             painter,
             pts,
             true,
-            Stroke::new(1.0, theme::CHROME_300),
+            Stroke::new(1.0, theme::chrome_300()),
             LineStyle::Dashed,
         );
     }
@@ -996,22 +996,22 @@ pub fn draw_rulers(app: &OpenCraftCutterApp, painter: &Painter, full: egui::Rect
         Pos2::new(full.min.x, full.min.y + size),
         Pos2::new(full.min.x + size, full.max.y),
     );
-    painter.rect_filled(top, 0.0, theme::CHROME_900);
-    painter.rect_filled(left, 0.0, theme::CHROME_900);
+    painter.rect_filled(top, 0.0, theme::chrome_900());
+    painter.rect_filled(left, 0.0, theme::chrome_900());
     painter.rect_filled(
         egui::Rect::from_min_size(full.min, egui::vec2(size, size)),
         0.0,
-        theme::CHROME_900,
+        theme::chrome_900(),
     );
     painter.text(
         full.min + egui::vec2(size / 2.0, size / 2.0),
         Align2::CENTER_CENTER,
         unit.label(),
         FontId::proportional(8.0),
-        theme::CHROME_300,
+        theme::chrome_300(),
     );
     let font = FontId::proportional(9.0);
-    let tick = hair(theme::CHROME_400);
+    let tick = hair(theme::chrome_400());
 
     let ((_, sx), (_, sy)) = vp.ruler_axes();
     // Regla superior: recorre el eje del mundo que va a lo largo de x en pantalla.
@@ -1038,7 +1038,7 @@ pub fn draw_rulers(app: &OpenCraftCutterApp, painter: &Painter, full: egui::Rect
                     Align2::LEFT_TOP,
                     format!("{}", (u * 1000.0).round() / 1000.0),
                     font.clone(),
-                    theme::CHROME_300,
+                    theme::chrome_300(),
                 );
             }
         }
@@ -1067,7 +1067,7 @@ pub fn draw_rulers(app: &OpenCraftCutterApp, painter: &Painter, full: egui::Rect
                     Align2::LEFT_TOP,
                     format!("{}", (u * 1000.0).round() / 1000.0),
                     FontId::proportional(8.0),
-                    theme::CHROME_300,
+                    theme::chrome_300(),
                 );
             }
         }

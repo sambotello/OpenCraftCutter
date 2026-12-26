@@ -61,7 +61,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             "Sin selección: se aplicará a las formas nuevas.".into()
         })
         .small()
-        .color(theme::CHROME_300),
+        .color(theme::chrome_300()),
     );
     match tab {
         Tab::Style => style_tab(app, ui),
@@ -76,7 +76,7 @@ fn label_cell(ui: &mut Ui, width: f32, text: &str) {
         egui::Layout::left_to_right(egui::Align::Center),
         |ui| {
             ui.set_width(width);
-            ui.label(RichText::new(text).color(theme::CHROME_200));
+            ui.label(RichText::new(text).color(theme::chrome_200()));
         },
     );
 }
@@ -93,15 +93,15 @@ fn glyph_button(
     let bg = if selected {
         theme::ACCENT
     } else if resp.hovered() {
-        theme::CHROME_600
+        theme::chrome_600()
     } else {
-        theme::CHROME_700
+        theme::chrome_700()
     };
     ui.painter().rect_filled(rect, 5.0, bg);
     let fg = if selected {
-        theme::CHROME_950
+        theme::ON_ACCENT
     } else {
-        theme::CHROME_100
+        theme::chrome_100()
     };
     draw(ui.painter(), rect.shrink(7.0), fg);
     resp.on_hover_text(tooltip).clicked()
@@ -207,7 +207,7 @@ fn style_preview(ui: &mut Ui, style: LineStyle, selected: bool) -> bool {
             if selected {
                 theme::ACCENT_SOFT
             } else {
-                theme::CHROME_600
+                theme::chrome_600()
             },
         );
     }
@@ -216,7 +216,7 @@ fn style_preview(ui: &mut Ui, style: LineStyle, selected: bool) -> bool {
         Pos2::new(rect.left() + 8.0, y),
         Pos2::new(rect.right() - 8.0, y),
     ];
-    let stroke = EStroke::new(2.0, theme::CHROME_100);
+    let stroke = EStroke::new(2.0, theme::chrome_100());
     match style.pattern() {
         None => {
             ui.painter().line_segment(pts, stroke);
@@ -261,7 +261,7 @@ fn style_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     });
 
     // Grosor
-    ui.label(RichText::new("Grosor").color(theme::CHROME_200));
+    ui.label(RichText::new("Grosor").color(theme::chrome_200()));
     let mut w = current.width_pt;
     ui.horizontal(|ui| {
         ui.spacing_mut().slider_width = ui.available_width() - 104.0;
@@ -329,7 +329,7 @@ fn style_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         RichText::new("Muestra las líneas de corte de 0 pt como líneas de 0,1 pt al imprimir y en los SVG exportados.")
             .small()
             .italics()
-            .color(theme::CHROME_300),
+            .color(theme::chrome_300()),
     );
 }
 
@@ -354,7 +354,7 @@ fn color_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             ui.label(
                 RichText::new("Aún no hay colores recientes.")
                     .small()
-                    .color(theme::CHROME_400),
+                    .color(theme::chrome_400()),
             );
         }
         for c in recent {
@@ -368,7 +368,7 @@ fn color_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             ui.painter().rect_stroke(
                 rect,
                 3.0,
-                EStroke::new(1.0, theme::CHROME_500),
+                EStroke::new(1.0, theme::chrome_500()),
                 StrokeKind::Inside,
             );
             let active = app.canvas.eyedropper == Some(EyedropperTarget::Line);
@@ -406,7 +406,7 @@ fn color_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     for (pi, pal) in app.prefs.line_palettes.clone().iter().enumerate() {
         ui.add_space(4.0);
         ui.horizontal(|ui| {
-            ui.label(RichText::new(&pal.name).small().color(theme::CHROME_200));
+            ui.label(RichText::new(&pal.name).small().color(theme::chrome_200()));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if ui
                     .small_button(mi::ICON_DELETE.rich_text())
@@ -452,7 +452,7 @@ fn color_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
 
     // Transparencia
     ui.add_space(2.0);
-    ui.label(RichText::new("Transparencia").color(theme::CHROME_200));
+    ui.label(RichText::new("Transparencia").color(theme::chrome_200()));
     let mut t = (1.0 - stroke.opacity) * 100.0;
     ui.horizontal(|ui| {
         ui.spacing_mut().slider_width = ui.available_width() - 104.0;

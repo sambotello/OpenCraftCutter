@@ -580,9 +580,10 @@ fn context_menu(
         }
         ui.separator();
         if ui
-            .button(
-                RichText::new("Enviar a la Papelera").color(Color32::from_rgb(0xff, 0x8a, 0x80)),
-            )
+            .button(RichText::new("Enviar a la Papelera").color(theme::pick(
+                Color32::from_rgb(0xff, 0x8a, 0x80),
+                Color32::from_rgb(0xb3, 0x26, 0x1e),
+            )))
             .clicked()
         {
             *act = Some(Act::Trash(e.clone()));
@@ -700,7 +701,7 @@ pub fn library_workspace(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         .resizable(false)
         .frame(
             Frame::NONE
-                .fill(theme::CHROME_900)
+                .fill(theme::chrome_900())
                 .inner_margin(egui::Margin::same(12)),
         )
         .show(ui, |ui| {
@@ -708,7 +709,7 @@ pub fn library_workspace(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                 RichText::new("BIBLIOTECA")
                     .small()
                     .strong()
-                    .color(theme::CHROME_300),
+                    .color(theme::chrome_300()),
             );
             ui.add_space(6.0);
             if ui
@@ -829,14 +830,14 @@ pub fn library_workspace(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             ui.label(
                 RichText::new(root.display().to_string())
                     .small()
-                    .color(theme::CHROME_400),
+                    .color(theme::chrome_400()),
             );
         });
 
     egui::CentralPanel::default()
         .frame(
             Frame::NONE
-                .fill(theme::CHROME_800)
+                .fill(theme::chrome_800())
                 .inner_margin(egui::Margin::same(16)),
         )
         .show(ui, |ui| {
@@ -864,7 +865,7 @@ pub fn library_workspace(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                         .map(|p| p.display().to_string())
                         .unwrap_or_default(),
                 };
-                ui.label(RichText::new(title).heading().color(theme::CHROME_100));
+                ui.label(RichText::new(title).heading().color(theme::chrome_100()));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     let list = app.library.list_view;
                     if ui
@@ -905,7 +906,7 @@ pub fn library_workspace(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                     if app.library.sort != before {
                         app.library.rescan();
                     }
-                    ui.label(RichText::new("Ordenar").color(theme::CHROME_300));
+                    ui.label(RichText::new("Ordenar").color(theme::chrome_300()));
                     let r = ui.add(
                         egui::TextEdit::singleline(&mut app.library.search)
                             .hint_text("Buscar en la biblioteca…")
@@ -929,7 +930,7 @@ pub fn library_workspace(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                         mi::ICON_LIBRARY_BOOKS
                             .rich_text()
                             .size(40.0)
-                            .color(theme::CHROME_400),
+                            .color(theme::chrome_400()),
                     );
                     let (t, d) = if searching {
                         (
@@ -945,7 +946,7 @@ pub fn library_workspace(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                         ("Esta carpeta está vacía", EMPTY_HINT)
                     };
                     ui.label(RichText::new(t).heading());
-                    ui.label(RichText::new(d).color(theme::CHROME_300));
+                    ui.label(RichText::new(d).color(theme::chrome_300()));
                 });
                 return;
             }
@@ -958,7 +959,7 @@ pub fn library_workspace(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                         .show(ui, |ui| {
                             for h in ["Nombre", "Tipo", "Modificado", "Tamaño"] {
                                 ui.label(
-                                    RichText::new(h).small().strong().color(theme::CHROME_300),
+                                    RichText::new(h).small().strong().color(theme::chrome_300()),
                                 );
                             }
                             ui.end_row();
@@ -981,9 +982,10 @@ pub fn library_workspace(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                                     act = Some(Act::Open(e.clone()));
                                 }
                                 context_menu(&r, e, &folders, &root, &mut act);
-                                ui.label(RichText::new(e.kind.label()).color(theme::CHROME_300));
+                                ui.label(RichText::new(e.kind.label()).color(theme::chrome_300()));
                                 ui.label(
-                                    RichText::new(format_date(e.modified)).color(theme::CHROME_300),
+                                    RichText::new(format_date(e.modified))
+                                        .color(theme::chrome_300()),
                                 );
                                 ui.label(
                                     RichText::new(if e.kind == Kind::Folder {
@@ -991,7 +993,7 @@ pub fn library_workspace(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                                     } else {
                                         format_size(e.size)
                                     })
-                                    .color(theme::CHROME_300),
+                                    .color(theme::chrome_300()),
                                 );
                                 ui.end_row();
                             }
@@ -1009,11 +1011,11 @@ pub fn library_workspace(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                                 card,
                                 8.0,
                                 if hovered {
-                                    theme::CHROME_600
+                                    theme::chrome_600()
                                 } else {
-                                    theme::CHROME_700
+                                    theme::chrome_700()
                                 },
-                                egui::Stroke::new(1.0, theme::CHROME_600),
+                                egui::Stroke::new(1.0, theme::chrome_600()),
                                 egui::StrokeKind::Inside,
                             );
                             let preview = egui::Rect::from_min_size(
@@ -1026,19 +1028,19 @@ pub fn library_workspace(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                                     egui::Align2::CENTER_CENTER,
                                     String::from(mi::ICON_FOLDER),
                                     egui::FontId::new(48.0, mi::ICON_FOLDER.font_family()),
-                                    theme::CHROME_300,
+                                    theme::chrome_300(),
                                 );
                             } else {
                                 match app.library.thumb(&ctx, e) {
                                     Some(t) => draw_thumb(ui, preview, t),
                                     None => {
-                                        ui.painter().rect_filled(preview, 4.0, theme::CHROME_800);
+                                        ui.painter().rect_filled(preview, 4.0, theme::chrome_800());
                                         ui.painter().text(
                                             preview.center(),
                                             egui::Align2::CENTER_CENTER,
                                             "Sin vista previa",
                                             egui::FontId::proportional(11.0),
-                                            theme::CHROME_400,
+                                            theme::chrome_400(),
                                         );
                                     }
                                 }
@@ -1054,14 +1056,14 @@ pub fn library_workspace(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                                 egui::Align2::LEFT_TOP,
                                 short,
                                 egui::FontId::proportional(12.0),
-                                theme::CHROME_100,
+                                theme::chrome_100(),
                             );
                             ui.painter().text(
                                 egui::pos2(card.min.x + 8.0, card.max.y - 15.0),
                                 egui::Align2::LEFT_TOP,
                                 e.kind.label(),
                                 egui::FontId::proportional(10.0),
-                                theme::CHROME_300,
+                                theme::chrome_300(),
                             );
                             if resp.double_clicked() || (e.kind == Kind::Folder && resp.clicked()) {
                                 act = Some(Act::Open(e.clone()));

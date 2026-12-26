@@ -201,7 +201,7 @@ impl OpenCraftCutterApp {
             egui::Align2::CENTER_CENTER,
             text,
             egui::FontId::proportional(20.0),
-            egui::Color32::WHITE,
+            crate::theme::strong(),
         );
     }
 }

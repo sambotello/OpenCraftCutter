@@ -38,7 +38,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             "Relleno de líneas para plumas o grabado."
         })
         .small()
-        .color(theme::CHROME_300),
+        .color(theme::chrome_300()),
     );
     section(ui, "Líneas");
     row(ui, "Ángulo", |ui| {

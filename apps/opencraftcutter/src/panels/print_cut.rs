@@ -12,7 +12,7 @@ use oc_core::regmarks::RegMarks;
 use oc_core::shape::Shape;
 
 fn hint(ui: &mut Ui, text: &str) {
-    ui.label(RichText::new(text).small().color(theme::CHROME_300));
+    ui.label(RichText::new(text).small().color(theme::chrome_300()));
 }
 
 /// Deslizador con campo en la unidad del documento. Devuelve si cambió.
@@ -23,7 +23,7 @@ fn length_field(
     mm: &mut f64,
     range_mm: std::ops::RangeInclusive<f64>,
 ) -> bool {
-    ui.label(RichText::new(label).color(theme::CHROME_200));
+    ui.label(RichText::new(label).color(theme::chrome_200()));
     let mut v = unit.from_mm(*mm);
     let range = unit.from_mm(*range_mm.start())..=unit.from_mm(*range_mm.end());
     let mut changed = false;
@@ -55,18 +55,18 @@ fn style_button(ui: &mut Ui, w: f32, selected: bool, inverted: bool, label: &str
     if selected {
         p.rect_filled(rect, 4.0, theme::ACCENT_STRONG);
     } else if resp.hovered() {
-        p.rect_filled(rect, 4.0, theme::CHROME_700);
+        p.rect_filled(rect, 4.0, theme::chrome_700());
     }
     p.rect_stroke(
         rect,
         4.0,
-        EStroke::new(1.0, theme::CHROME_500),
+        EStroke::new(1.0, theme::chrome_500()),
         StrokeKind::Inside,
     );
     let color = if selected {
         Color32::WHITE
     } else {
-        theme::CHROME_200
+        theme::chrome_200()
     };
     // Miniatura 18×18: cuadrado en una esquina y dos escuadras.
     let box_ = egui::Rect::from_min_size(
@@ -310,7 +310,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                 egui::Button::new(
                     RichText::new(format!("{}  Más ajustes", <&str>::from(icon)))
                         .strong()
-                        .color(theme::CHROME_100),
+                        .color(theme::chrome_100()),
                 )
                 .frame(false),
             )

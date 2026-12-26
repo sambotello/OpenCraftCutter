@@ -90,7 +90,7 @@ pub fn preferences_window(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                     .library_root
                     .clone()
                     .unwrap_or_else(|| "~/Documents/OpenCraftCutter (por defecto)".into());
-                ui.label(RichText::new(shown).small().color(theme::CHROME_300));
+                ui.label(RichText::new(shown).small().color(theme::chrome_300()));
             });
             ui.horizontal(|ui| {
                 if ui.button("Elegir carpeta…").clicked() {
@@ -127,7 +127,7 @@ pub fn preferences_window(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                     "Los cambios se guardan automáticamente y se aplican a los documentos nuevos.",
                 )
                 .small()
-                .color(theme::CHROME_300),
+                .color(theme::chrome_300()),
             );
         });
     if prefs != app.prefs {

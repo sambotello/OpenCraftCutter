@@ -1228,6 +1228,16 @@ fn snapshot_tolerance_still_catches_a_moved_shape() {
     );
 }
 
+/// El mismo diseño con el sistema en tema claro, con un panel abierto.
+#[test]
+fn snapshot_design_canvas_light() {
+    let mut h = snapshot_harness();
+    h.ctx.set_theme(egui::Theme::Light);
+    h.state_mut().panel = Some(crate::app::Panel::PageSetup);
+    h.run_steps(4);
+    h.snapshot_options("lienzo_diseno_claro", &snapshot_options());
+}
+
 #[test]
 fn snapshot_send_preview_by_color() {
     let mut h = snapshot_harness();

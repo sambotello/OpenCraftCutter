@@ -34,20 +34,20 @@ pub fn show_floating(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         .order(egui::Order::Middle)
         .show(&ctx, |ui| {
             Frame::NONE
-                .fill(theme::CHROME_800)
-                .stroke(egui::Stroke::new(1.0, theme::CHROME_600))
+                .fill(theme::chrome_800())
+                .stroke(egui::Stroke::new(1.0, theme::chrome_600()))
                 .corner_radius(8.0)
                 .shadow(egui::epaint::Shadow {
                     offset: [0, 4],
                     blur: 16,
                     spread: 0,
-                    color: egui::Color32::from_black_alpha(110),
+                    color: egui::Color32::from_black_alpha(theme::pick(110, 45)),
                 })
                 .show(ui, |ui| {
                     ui.set_width(280.0);
                     ui.set_max_height(stage.height() - 24.0);
                     Frame::NONE
-                        .fill(theme::CHROME_700)
+                        .fill(theme::chrome_700())
                         .inner_margin(egui::Margin::symmetric(8, 5))
                         .show(ui, |ui| {
                             ui.set_width(264.0);
@@ -56,7 +56,7 @@ pub fn show_floating(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                                     RichText::new(panel.title())
                                         .strong()
                                         .size(13.0)
-                                        .color(theme::CHROME_100),
+                                        .color(theme::chrome_100()),
                                 );
                                 ui.with_layout(
                                     egui::Layout::right_to_left(egui::Align::Center),
@@ -116,7 +116,7 @@ fn coming_soon(ui: &mut Ui, panel: Panel) {
             crate::shell::panel_icon(panel)
                 .rich_text()
                 .size(30.0)
-                .color(theme::CHROME_300),
+                .color(theme::chrome_300()),
         );
         ui.add_space(6.0);
         ui.label(panel.description().unwrap_or(""));
@@ -124,7 +124,7 @@ fn coming_soon(ui: &mut Ui, panel: Panel) {
         ui.label(
             RichText::new("EN DESARROLLO")
                 .small()
-                .color(theme::CHROME_300),
+                .color(theme::chrome_300()),
         );
         ui.add_space(12.0);
     });
@@ -137,7 +137,7 @@ pub fn section(ui: &mut Ui, title: &str) {
         RichText::new(title)
             .strong()
             .size(13.0)
-            .color(theme::CHROME_100),
+            .color(theme::chrome_100()),
     );
     ui.add_space(1.0);
 }
@@ -150,7 +150,7 @@ pub fn row(ui: &mut Ui, label: &str, add: impl FnOnce(&mut Ui)) {
             egui::Layout::left_to_right(egui::Align::Center),
             |ui| {
                 ui.set_width(LABEL_COLUMN_WIDTH);
-                ui.add(egui::Label::new(RichText::new(label).color(theme::CHROME_200)).wrap());
+                ui.add(egui::Label::new(RichText::new(label).color(theme::chrome_200())).wrap());
             },
         );
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), add);
@@ -204,7 +204,7 @@ pub fn swatch(ui: &mut Ui, color: Option<oc_core::Color>, selected: bool) -> boo
             if selected {
                 theme::ACCENT
             } else {
-                theme::CHROME_500
+                theme::chrome_500()
             },
         ),
         egui::StrokeKind::Inside,

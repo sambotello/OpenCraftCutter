@@ -227,7 +227,7 @@ fn color_row(ui: &mut egui::Ui, c: Color) -> bool {
         ui.painter().rect_stroke(
             rect,
             3.0,
-            egui::Stroke::new(1.0, crate::theme::CHROME_500),
+            egui::Stroke::new(1.0, crate::theme::chrome_500()),
             egui::StrokeKind::Inside,
         );
         ui.button(text).clicked()
@@ -290,7 +290,7 @@ pub fn menu(app: &mut OpenCraftCutterApp, ui: &mut egui::Ui) {
                 ui.label(
                     egui::RichText::new("Color de línea")
                         .small()
-                        .color(crate::theme::CHROME_300),
+                        .color(crate::theme::chrome_300()),
                 );
                 for c in &lines {
                     if color_row(ui, *c) {
@@ -304,7 +304,7 @@ pub fn menu(app: &mut OpenCraftCutterApp, ui: &mut egui::Ui) {
                 ui.label(
                     egui::RichText::new("Color de relleno")
                         .small()
-                        .color(crate::theme::CHROME_300),
+                        .color(crate::theme::chrome_300()),
                 );
                 for c in &fills {
                     if color_row(ui, *c) {

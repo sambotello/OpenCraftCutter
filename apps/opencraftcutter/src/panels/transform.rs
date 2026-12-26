@@ -4,9 +4,7 @@
 use super::section;
 use crate::app::OpenCraftCutterApp;
 use crate::theme;
-use egui::{
-    Color32, Rect as ERect, RichText, Sense, Stroke as EStroke, StrokeKind, Ui, Vec2 as EVec2,
-};
+use egui::{Rect as ERect, RichText, Sense, Stroke as EStroke, StrokeKind, Ui, Vec2 as EVec2};
 use egui_material_icons::{MaterialIcon, icons as mi};
 use kurbo::{Point, Rect, Vec2};
 use oc_core::arrange::{self, Align, Anchor, Axis};
@@ -101,7 +99,7 @@ fn label_cell(ui: &mut Ui, text: &str) {
         egui::Layout::left_to_right(egui::Align::Center),
         |ui| {
             ui.set_width(LABEL_W);
-            ui.label(RichText::new(text).color(theme::CHROME_200));
+            ui.label(RichText::new(text).color(theme::chrome_200()));
         },
     );
 }
@@ -158,7 +156,7 @@ fn wide_button(ui: &mut Ui, text: &str, enabled: bool) -> bool {
 }
 
 fn hint(ui: &mut Ui, text: &str) {
-    ui.label(RichText::new(text).small().color(theme::CHROME_400));
+    ui.label(RichText::new(text).small().color(theme::chrome_400()));
 }
 
 pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
@@ -338,14 +336,14 @@ fn scale_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui, shapes: &[Shape], st: &m
             let resp = resp.on_hover_text(format!("Escalar al {pct} %"));
             let hovered = enabled && resp.hovered();
             let color = if !enabled || !ui.is_enabled() {
-                theme::CHROME_500
+                theme::chrome_500()
             } else if hovered {
-                Color32::WHITE
+                theme::strong()
             } else {
-                theme::CHROME_200
+                theme::chrome_200()
             };
             if hovered {
-                ui.painter().rect_filled(rect, 4.0, theme::CHROME_700);
+                ui.painter().rect_filled(rect, 4.0, theme::chrome_700());
             }
             let sq =
                 ERect::from_center_size(rect.center() - EVec2::new(0.0, 7.0), EVec2::splat(side));
@@ -367,7 +365,7 @@ fn scale_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui, shapes: &[Shape], st: &m
         }
     });
     ui.add_space(6.0);
-    ui.label(RichText::new("Escalar").color(theme::CHROME_200));
+    ui.label(RichText::new("Escalar").color(theme::chrome_200()));
     slider_field(ui, &mut st.scale_pct, 1.0..=1000.0, " %", 1);
     if wide_button(ui, "Aplicar", st.scale_pct != 100.0) {
         if let Some(b) = bounds {
@@ -397,13 +395,13 @@ fn scale_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui, shapes: &[Shape], st: &m
     ui.horizontal(|ui| {
         ui.vertical(|ui| {
             ui.set_width(ui.available_width() - 34.0);
-            ui.label(RichText::new("Anchura").color(theme::CHROME_200));
+            ui.label(RichText::new("Anchura").color(theme::chrome_200()));
             let mut w = unit.from_mm(st.width);
             if slider_field(ui, &mut w, 0.01..=max, &suffix, unit.decimals()) {
                 st.width = unit.to_mm(w).max(0.01);
                 changed_w = true;
             }
-            ui.label(RichText::new("Altura").color(theme::CHROME_200));
+            ui.label(RichText::new("Altura").color(theme::chrome_200()));
             let mut h = unit.from_mm(st.height);
             if slider_field(ui, &mut h, 0.01..=max, &suffix, unit.decimals()) {
                 st.height = unit.to_mm(h).max(0.01);
@@ -463,7 +461,7 @@ fn rotate_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui, shapes: &[Shape], st: &
             }
         }
     });
-    ui.label(RichText::new("A medida").color(theme::CHROME_200));
+    ui.label(RichText::new("A medida").color(theme::chrome_200()));
     // Ángulo actual del primer objeto; al moverlo, cada objeto gira hasta ese ángulo.
     let mut current = shapes.first().map(|s| s.rotation).unwrap_or(0.0);
     let id = egui::Id::unique("transform_rotate_to_drag");
@@ -505,7 +503,7 @@ fn rotate_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui, shapes: &[Shape], st: &
             }
         }
     });
-    ui.label(RichText::new("A medida").color(theme::CHROME_200));
+    ui.label(RichText::new("A medida").color(theme::chrome_200()));
     slider_field(ui, &mut st.rotate_by, -180.0..=180.0, " °", 1);
     if wide_button(ui, "Aplicar", st.rotate_by != 0.0) {
         let d = st.rotate_by;
@@ -518,14 +516,14 @@ fn angle_button(ui: &mut Ui, w: f32, icon: MaterialIcon, label: &str, tip: &str)
     let (rect, resp) = ui.allocate_exact_size(EVec2::new(w, 46.0), Sense::click());
     let resp = resp.on_hover_text(tip);
     let color = if !ui.is_enabled() {
-        theme::CHROME_500
+        theme::chrome_500()
     } else if resp.hovered() {
-        Color32::WHITE
+        theme::strong()
     } else {
-        theme::CHROME_200
+        theme::chrome_200()
     };
     if resp.hovered() && ui.is_enabled() {
-        ui.painter().rect_filled(rect, 4.0, theme::CHROME_700);
+        ui.painter().rect_filled(rect, 4.0, theme::chrome_700());
     }
     ui.painter().text(
         rect.center() - EVec2::new(0.0, 7.0),
@@ -585,7 +583,7 @@ fn move_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui, shapes: &[Shape], st: &mu
             }
         }
     });
-    ui.label(RichText::new("Distancia").color(theme::CHROME_200));
+    ui.label(RichText::new("Distancia").color(theme::chrome_200()));
     let mut dist = unit.from_mm(st.distance);
     if slider_field(
         ui,
@@ -612,7 +610,7 @@ fn move_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui, shapes: &[Shape], st: &mu
     }
     let (pw, ph) = (app.doc.page.width_mm, app.doc.page.height_mm);
     for (label, v, max) in [("X", &mut st.move_x, pw), ("Y", &mut st.move_y, ph)] {
-        ui.label(RichText::new(label).color(theme::CHROME_200));
+        ui.label(RichText::new(label).color(theme::chrome_200()));
         let mut shown = unit.from_mm(*v);
         if slider_field(
             ui,
@@ -647,7 +645,7 @@ fn anchor_picker(ui: &mut Ui, anchor: &mut Anchor) {
     p.rect_stroke(
         inner,
         2.0,
-        EStroke::new(1.0, theme::CHROME_300),
+        EStroke::new(1.0, theme::chrome_300()),
         StrokeKind::Inside,
     );
     let pos = |a: Anchor| {
@@ -669,9 +667,9 @@ fn anchor_picker(ui: &mut Ui, anchor: &mut Anchor) {
                 c,
                 if hot { 3.5 } else { 2.0 },
                 if hot {
-                    Color32::WHITE
+                    theme::strong()
                 } else {
-                    theme::CHROME_300
+                    theme::chrome_300()
                 },
             );
         }
