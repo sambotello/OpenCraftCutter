@@ -61,9 +61,9 @@ pub fn panel_icon(p: Panel) -> MaterialIcon {
 /// Botón cuadrado de icono para los rieles laterales.
 pub fn rail_button(ui: &mut Ui, icon: MaterialIcon, tooltip: &str, active: bool) -> bool {
     let text = icon.rich_text().size(18.0).color(if active {
-        theme::CHROME_950
+        theme::ON_ACCENT
     } else {
-        theme::CHROME_200
+        theme::chrome_200()
     });
     let btn = egui::Button::new(text)
         .min_size(egui::vec2(32.0, 32.0))
@@ -85,9 +85,9 @@ pub fn bar_button(
     active: bool,
 ) -> bool {
     let text = icon.rich_text().size(17.0).color(if active {
-        theme::CHROME_950
+        theme::ON_ACCENT
     } else {
-        theme::CHROME_200
+        theme::chrome_200()
     });
     let btn = egui::Button::new(text)
         .min_size(egui::vec2(30.0, 28.0))

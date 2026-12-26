@@ -79,12 +79,12 @@ fn font_row(ui: &mut Ui, family: &str, text: &str, selected: bool) -> egui::Resp
     if selected {
         p.rect_filled(rect, 3.0, theme::ACCENT_STRONG);
     } else if resp.hovered() {
-        p.rect_filled(rect, 3.0, theme::CHROME_700);
+        p.rect_filled(rect, 3.0, theme::chrome_700());
     }
     let color = if selected {
         Color32::WHITE
     } else {
-        theme::CHROME_100
+        theme::chrome_100()
     };
     let paths = preview_outlines(family, text);
     let height = paths
@@ -137,7 +137,7 @@ fn pct_slider(
     value: &mut f64,
     range: std::ops::RangeInclusive<f64>,
 ) -> bool {
-    ui.label(RichText::new(label).color(theme::CHROME_200));
+    ui.label(RichText::new(label).color(theme::chrome_200()));
     let mut changed = false;
     ui.horizontal(|ui| {
         ui.spacing_mut().slider_width = (ui.available_width() - 100.0).max(60.0);
@@ -168,7 +168,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         ui.label(
             RichText::new("Selecciona un texto o crea uno con la herramienta Texto (T).")
                 .small()
-                .color(theme::CHROME_300),
+                .color(theme::chrome_300()),
         );
         return;
     };
@@ -222,7 +222,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                 }
             }
         });
-        ui.label(RichText::new("pt").color(theme::CHROME_200));
+        ui.label(RichText::new("pt").color(theme::chrome_200()));
     });
 
     // Lista de fuentes con vista previa.
@@ -238,7 +238,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         Some(st.preview.clone())
     };
     egui::Frame::new()
-        .fill(theme::CHROME_900)
+        .fill(theme::chrome_900())
         .corner_radius(4.0)
         .inner_margin(2.0)
         .show(ui, |ui| {
@@ -258,12 +258,12 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         });
     // Fuente actual.
     egui::Frame::new()
-        .fill(theme::CHROME_700)
+        .fill(theme::chrome_700())
         .corner_radius(3.0)
         .inner_margin(egui::Margin::symmetric(8, 4))
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
-            ui.label(RichText::new(&v.family).strong().color(Color32::WHITE));
+            ui.label(RichText::new(&v.family).strong().color(theme::strong()));
         });
     // Texto de vista previa.
     ui.horizontal(|ui| {
@@ -376,7 +376,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         0.0..=400.0,
     );
     ui.horizontal(|ui| {
-        ui.label(RichText::new("Interletraje").color(theme::CHROME_200));
+        ui.label(RichText::new("Interletraje").color(theme::chrome_200()));
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             for (on, label, tip) in [
                 (
@@ -407,7 +407,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     ui.label(
         RichText::new("Doble clic sobre un texto en el lienzo para editarlo.")
             .small()
-            .color(theme::CHROME_400),
+            .color(theme::chrome_400()),
     );
 
     // Aplicar a todos los textos seleccionados (una entrada de historial por gesto).
@@ -583,7 +583,7 @@ pub fn path_section(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         ui.label(
             RichText::new("Selecciona un texto y una forma (círculo, línea, curva…) para colocar las letras siguiendo su contorno.")
                 .small()
-                .color(theme::CHROME_300),
+                .color(theme::chrome_300()),
         );
         return;
     };
@@ -591,7 +591,7 @@ pub fn path_section(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     let id = egui::Id::unique("text_on_path");
     let mut st: PathSettings = ui.data(|d| d.get_temp(id)).unwrap_or_default();
     let unit = app.doc.page.unit;
-    ui.label(RichText::new("Posición").color(theme::CHROME_200));
+    ui.label(RichText::new("Posición").color(theme::chrome_200()));
     ui.add(
         egui::Slider::new(&mut st.position, 0.0..=1.0)
             .custom_formatter(|v, _| format!("{:.0} %", v * 100.0))
@@ -604,7 +604,7 @@ pub fn path_section(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             }),
     );
     ui.horizontal(|ui| {
-        ui.label(RichText::new("Distancia").color(theme::CHROME_200));
+        ui.label(RichText::new("Distancia").color(theme::chrome_200()));
         let mut d = unit.from_mm(st.distance_mm);
         if ui
             .add(
@@ -638,7 +638,7 @@ pub fn path_section(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     ui.label(
         RichText::new("El texto pasa a ser un trazado: edita el texto antes de colocarlo.")
             .small()
-            .color(theme::CHROME_300),
+            .color(theme::chrome_300()),
     );
     ui.data_mut(|d| d.insert_temp(id, st));
 }

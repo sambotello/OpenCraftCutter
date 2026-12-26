@@ -241,7 +241,7 @@ pub fn window(app: &mut OpenCraftCutterApp, ctx: &egui::Context) {
                              despegan al pelar.",
                         )
                         .small()
-                        .color(theme::CHROME_300),
+                        .color(theme::chrome_300()),
                     );
                     ui.horizontal(|ui| {
                         insert = ui

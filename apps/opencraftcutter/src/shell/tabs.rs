@@ -10,7 +10,7 @@ pub fn document_tabs(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         .exact_size(28.0)
         .frame(
             Frame::NONE
-                .fill(theme::CHROME_900)
+                .fill(theme::chrome_900())
                 .inner_margin(egui::Margin {
                     left: 6,
                     right: 6,
@@ -31,7 +31,7 @@ pub fn document_tabs(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                     let label = format!("{name}{}", if dirty { " •" } else { "" });
                     Frame::NONE
                         .fill(if active {
-                            theme::CHROME_700
+                            theme::chrome_700()
                         } else {
                             Color32::TRANSPARENT
                         })
@@ -52,9 +52,9 @@ pub fn document_tabs(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                                 let r = ui.add(
                                     egui::Label::new(RichText::new(label).size(11.5).color(
                                         if active {
-                                            theme::CHROME_100
+                                            theme::chrome_100()
                                         } else {
-                                            theme::CHROME_300
+                                            theme::chrome_300()
                                         },
                                     ))
                                     .sense(egui::Sense::click()),

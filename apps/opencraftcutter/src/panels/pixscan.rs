@@ -75,7 +75,7 @@ const MSG_CAL_FAILED: &str = "No se pudo importar la imagen de calibración PixS
 const MSG_CAL_QUALITY: &str = "La calidad de la calibración es insuficiente. Tome de nuevo la fotografía de la tarjeta de prueba con buena iluminación, enfocada y sin sombras.";
 
 fn hint(ui: &mut Ui, text: &str) {
-    ui.label(RichText::new(text).small().color(theme::CHROME_300));
+    ui.label(RichText::new(text).small().color(theme::chrome_300()));
 }
 
 fn wide(ui: &mut Ui, text: &str, enabled: bool) -> egui::Response {
@@ -405,11 +405,11 @@ fn preview(app: &OpenCraftCutterApp, ui: &mut Ui) {
     let size = EVec2::new(ui.available_width(), 190.0);
     let (rect, _) = ui.allocate_exact_size(size, Sense::hover());
     let p = ui.painter_at(rect);
-    p.rect_filled(rect, 4.0, theme::CHROME_900);
+    p.rect_filled(rect, 4.0, theme::chrome_900());
     p.rect_stroke(
         rect,
         4.0,
-        EStroke::new(1.0, theme::CHROME_600),
+        EStroke::new(1.0, theme::chrome_600()),
         StrokeKind::Inside,
     );
     let title = app
@@ -423,7 +423,7 @@ fn preview(app: &OpenCraftCutterApp, ui: &mut Ui) {
         egui::Align2::CENTER_CENTER,
         title,
         egui::FontId::proportional(11.0),
-        theme::ACCENT,
+        theme::accent_text(),
     );
     if let Some((_, tex)) = &app.pixscan.preview {
         let area = rect
@@ -481,17 +481,17 @@ fn preview(app: &OpenCraftCutterApp, ui: &mut Ui) {
 pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     preview(app, ui);
     if let Some(s) = app.pixscan.status.clone() {
-        ui.label(RichText::new(s).small().color(theme::CHROME_200));
+        ui.label(RichText::new(s).small().color(theme::chrome_200()));
     }
     if let Some(n) = app.pixscan.notice.clone() {
         egui::Frame::new()
-            .fill(theme::CHROME_900)
+            .fill(theme::chrome_900())
             .stroke(EStroke::new(1.5, Color32::WHITE))
             .corner_radius(4.0)
             .inner_margin(8.0)
             .show(ui, |ui| {
                 ui.set_width(ui.available_width());
-                ui.label(RichText::new(&n.text).small().color(theme::CHROME_100));
+                ui.label(RichText::new(&n.text).small().color(theme::chrome_100()));
             });
         let mut clicked = None;
         for (label, a) in &n.buttons {
@@ -553,8 +553,8 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             // Lista de calibraciones.
             let mut remove = None;
             egui::Frame::new()
-                .fill(theme::CHROME_900)
-                .stroke(EStroke::new(1.0, theme::CHROME_600))
+                .fill(theme::chrome_900())
+                .stroke(EStroke::new(1.0, theme::chrome_600()))
                 .corner_radius(4.0)
                 .inner_margin(2.0)
                 .show(ui, |ui| {
@@ -568,16 +568,16 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                             Sense::click(),
                         );
                         if sel {
-                            ui.painter().rect_filled(rect, 0.0, theme::CHROME_600);
+                            ui.painter().rect_filled(rect, 0.0, theme::chrome_600());
                         } else if resp.hovered() {
-                            ui.painter().rect_filled(rect, 0.0, theme::CHROME_700);
+                            ui.painter().rect_filled(rect, 0.0, theme::chrome_700());
                         }
                         ui.painter().text(
                             rect.left_center() + EVec2::new(8.0, 0.0),
                             egui::Align2::LEFT_CENTER,
                             text,
                             egui::FontId::proportional(13.0),
-                            theme::CHROME_100,
+                            theme::chrome_100(),
                         );
                         resp.clicked()
                     };
@@ -633,8 +633,8 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                 "Conecte y encienda su escáner para que se muestre en la lista a continuación.",
             );
             egui::Frame::new()
-                .fill(theme::CHROME_900)
-                .stroke(EStroke::new(1.0, theme::CHROME_600))
+                .fill(theme::chrome_900())
+                .stroke(EStroke::new(1.0, theme::chrome_600()))
                 .corner_radius(4.0)
                 .show(ui, |ui| {
                     ui.set_width(ui.available_width());
@@ -687,7 +687,7 @@ pub fn corners_window(app: &mut OpenCraftCutterApp, ctx: &egui::Context) {
         .anchor(egui::Align2::CENTER_CENTER, EVec2::ZERO)
         .show(ctx, |ui| {
             let Some(p) = app.pixscan.pending.as_mut() else { return };
-            ui.label(RichText::new("No se han detectado las marcas PixScan automáticamente. Arrastra los cuatro puntos hasta las esquinas de la cuadrícula del tapete (1 arriba a la izquierda, en el sentido de las agujas del reloj).").small().color(theme::CHROME_200));
+            ui.label(RichText::new("No se han detectado las marcas PixScan automáticamente. Arrastra los cuatro puntos hasta las esquinas de la cuadrícula del tapete (1 arriba a la izquierda, en el sentido de las agujas del reloj).").small().color(theme::chrome_200()));
             // Textura de la foto (reducida a 1600 px para la pantalla).
             let tex: egui::TextureHandle = match ui.data(|d| d.get_temp::<(String, egui::TextureHandle)>(tex_id)) {
                 Some((n, t)) if n == p.name => t,

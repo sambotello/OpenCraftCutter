@@ -30,7 +30,7 @@ pub fn color_swatch(
     p.rect_stroke(
         rect,
         4.0,
-        egui::Stroke::new(1.0, theme::CHROME_500),
+        egui::Stroke::new(1.0, theme::chrome_500()),
         egui::StrokeKind::Inside,
     );
     resp.on_hover_text(tooltip)
@@ -41,7 +41,7 @@ pub fn style_bar(app: &mut OpenCraftCutterApp, ui: &mut egui::Ui) {
         .exact_size(30.0)
         .frame(
             Frame::NONE
-                .fill(theme::CHROME_800)
+                .fill(theme::chrome_800())
                 .inner_margin(egui::Margin::symmetric(8, 4)),
         )
         .show(ui, |ui| {
@@ -266,7 +266,7 @@ fn selection_tools(app: &mut OpenCraftCutterApp, ui: &mut egui::Ui) {
         .data(|d| d.get_temp(id))
         .unwrap_or((true, Anchor::TopLeft));
     let field = |ui: &mut egui::Ui, label: &str, mm: f64, min: f64| -> Option<f64> {
-        ui.label(RichText::new(label).color(theme::CHROME_300));
+        ui.label(RichText::new(label).color(theme::chrome_300()));
         let shown = unit.from_mm(mm);
         let mut v = shown;
         // El mínimo nunca queda por encima del valor actual: si no, el propio campo lo
@@ -292,7 +292,7 @@ fn selection_tools(app: &mut OpenCraftCutterApp, ui: &mut egui::Ui) {
     // Tamaño (W × H) con candado de proporción; fijo el punto de referencia.
     let w = field(ui, "W", b.width(), 0.01);
     let h = field(ui, "H", b.height(), 0.01);
-    ui.label(RichText::new(unit.label()).color(theme::CHROME_300));
+    ui.label(RichText::new(unit.label()).color(theme::chrome_300()));
     let lock_icon = if lock {
         mi::ICON_LOCK
     } else {
@@ -323,7 +323,7 @@ fn selection_tools(app: &mut OpenCraftCutterApp, ui: &mut egui::Ui) {
     let p = anchor.point(b);
     let x = field(ui, "X", p.x, -10_000.0);
     let y = field(ui, "Y", p.y, -10_000.0);
-    ui.label(RichText::new(unit.label()).color(theme::CHROME_300));
+    ui.label(RichText::new(unit.label()).color(theme::chrome_300()));
     if x.is_some() || y.is_some() {
         let target = kurbo::Point::new(x.unwrap_or(p.x), y.unwrap_or(p.y));
         apply(app, arrange::move_anchor_to(&shapes, anchor, target));
@@ -332,7 +332,7 @@ fn selection_tools(app: &mut OpenCraftCutterApp, ui: &mut egui::Ui) {
         ui.label(
             RichText::new("Punto de referencia")
                 .small()
-                .color(theme::CHROME_300),
+                .color(theme::chrome_300()),
         );
         egui::Grid::new("anchor_grid")
             .spacing([2.0, 2.0])

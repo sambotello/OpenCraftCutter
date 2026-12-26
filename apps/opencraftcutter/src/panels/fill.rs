@@ -83,7 +83,7 @@ pub(super) fn spectrum(ui: &mut Ui, id: egui::Id, c: &mut Color32) -> bool {
         ui.painter().rect_stroke(
             area,
             2.0,
-            Stroke::new(1.0, theme::CHROME_500),
+            Stroke::new(1.0, theme::chrome_500()),
             StrokeKind::Inside,
         );
         if let Some(p) = resp.interact_pointer_pos() {
@@ -115,7 +115,7 @@ pub(super) fn spectrum(ui: &mut Ui, id: egui::Id, c: &mut Color32) -> bool {
         ui.painter().rect_stroke(
             bar,
             2.0,
-            Stroke::new(1.0, theme::CHROME_500),
+            Stroke::new(1.0, theme::chrome_500()),
             StrokeKind::Inside,
         );
         if let Some(p) = bresp.interact_pointer_pos() {
@@ -178,7 +178,7 @@ pub(super) fn small_swatch(
     } else if resp.hovered() {
         Stroke::new(1.0, Color32::WHITE)
     } else {
-        Stroke::new(1.0, theme::CHROME_500)
+        Stroke::new(1.0, theme::chrome_500())
     };
     p.rect_stroke(rect, 2.0, stroke, StrokeKind::Inside);
     resp.on_hover_text(tooltip).clicked()
@@ -287,7 +287,7 @@ fn gradient_swatch(ui: &mut Ui, g: &Gradient, size: Vec2, selected: bool) -> egu
     } else if resp.hovered() {
         Stroke::new(1.0, Color32::WHITE)
     } else {
-        Stroke::new(1.0, theme::CHROME_500)
+        Stroke::new(1.0, theme::chrome_500())
     };
     ui.painter()
         .rect_stroke(rect, 2.0, stroke, StrokeKind::Inside);
@@ -324,7 +324,7 @@ pub(super) fn color_fields(ui: &mut Ui, id: egui::Id, current: Color) -> Option<
             });
         match fmt {
             Format::Hex => {
-                ui.label(RichText::new("#").color(theme::CHROME_300));
+                ui.label(RichText::new("#").color(theme::chrome_300()));
                 let text_id = id.with("hex");
                 let mut text: String = ui
                     .data(|d| d.get_temp(text_id))
@@ -348,7 +348,7 @@ pub(super) fn color_fields(ui: &mut Ui, id: egui::Id, current: Color) -> Option<
                 let (mut r, mut g, mut b) = (current.r, current.g, current.b);
                 let mut changed = false;
                 for (label, v) in [("R", &mut r), ("G", &mut g), ("B", &mut b)] {
-                    ui.label(RichText::new(label).small().color(theme::CHROME_300));
+                    ui.label(RichText::new(label).small().color(theme::chrome_300()));
                     changed |= ui.add(egui::DragValue::new(v).range(0..=255)).changed();
                 }
                 if changed {
@@ -359,15 +359,15 @@ pub(super) fn color_fields(ui: &mut Ui, id: egui::Id, current: Color) -> Option<
                 let (h, s, l) = current.to_hsl();
                 let (mut h, mut s, mut l) = (h.round(), (s * 100.0).round(), (l * 100.0).round());
                 let mut changed = false;
-                ui.label(RichText::new("H").small().color(theme::CHROME_300));
+                ui.label(RichText::new("H").small().color(theme::chrome_300()));
                 changed |= ui
                     .add(egui::DragValue::new(&mut h).range(0.0..=360.0).suffix("°"))
                     .changed();
-                ui.label(RichText::new("S").small().color(theme::CHROME_300));
+                ui.label(RichText::new("S").small().color(theme::chrome_300()));
                 changed |= ui
                     .add(egui::DragValue::new(&mut s).range(0.0..=100.0).suffix("%"))
                     .changed();
-                ui.label(RichText::new("L").small().color(theme::CHROME_300));
+                ui.label(RichText::new("L").small().color(theme::chrome_300()));
                 changed |= ui
                     .add(egui::DragValue::new(&mut l).range(0.0..=100.0).suffix("%"))
                     .changed();
@@ -383,7 +383,7 @@ pub(super) fn color_fields(ui: &mut Ui, id: egui::Id, current: Color) -> Option<
 
 /// Transparencia 0..100 % ↔ opacidad del relleno de la selección.
 fn transparency_row(app: &mut OpenCraftCutterApp, ui: &mut Ui, opacity: f64) {
-    ui.label(RichText::new("Transparencia").color(theme::CHROME_200));
+    ui.label(RichText::new("Transparencia").color(theme::chrome_200()));
     let mut t = (1.0 - opacity) * 100.0;
     let mut changed = false;
     let mut started = false;
@@ -449,7 +449,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             "Sin selección: el color se usará en las formas nuevas.".into()
         })
         .small()
-        .color(theme::CHROME_300),
+        .color(theme::chrome_300()),
     );
     match tab {
         Tab::Color => color_tab(app, ui),
@@ -475,7 +475,7 @@ fn color_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             ui.label(
                 RichText::new("Aún no hay colores recientes.")
                     .small()
-                    .color(theme::CHROME_400),
+                    .color(theme::chrome_400()),
             );
         }
         for c in recent {
@@ -500,7 +500,7 @@ fn color_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             ui.painter().rect_stroke(
                 rect,
                 3.0,
-                Stroke::new(1.0, theme::CHROME_500),
+                Stroke::new(1.0, theme::chrome_500()),
                 StrokeKind::Inside,
             );
             let active = app.canvas.eyedropper == Some(crate::canvas::EyedropperTarget::Fill);
@@ -547,7 +547,7 @@ fn color_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     for (pi, pal) in app.prefs.fill_palettes.clone().iter().enumerate() {
         ui.add_space(4.0);
         ui.horizontal(|ui| {
-            ui.label(RichText::new(&pal.name).small().color(theme::CHROME_200));
+            ui.label(RichText::new(&pal.name).small().color(theme::chrome_200()));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if ui
                     .small_button(mi::ICON_DELETE.rich_text())
@@ -666,7 +666,7 @@ fn gradient_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         ui.label(
             RichText::new("Selecciona una forma para aplicarle un degradado.")
                 .small()
-                .color(theme::CHROME_400),
+                .color(theme::chrome_400()),
         );
     }
 
@@ -689,7 +689,7 @@ fn gradient_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     for (pi, pal) in app.prefs.gradient_palettes.clone().iter().enumerate() {
         ui.add_space(4.0);
         ui.horizontal(|ui| {
-            ui.label(RichText::new(&pal.name).small().color(theme::CHROME_200));
+            ui.label(RichText::new(&pal.name).small().color(theme::chrome_200()));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if ui
                     .small_button(mi::ICON_DELETE.rich_text())
@@ -785,7 +785,7 @@ fn gradient_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     // Girar degradado
     ui.separator();
     section(ui, "Girar degradado");
-    ui.label(RichText::new("Ángulo").color(theme::CHROME_200));
+    ui.label(RichText::new("Ángulo").color(theme::chrome_200()));
     ui.horizontal(|ui| {
         ui.spacing_mut().slider_width = ui.available_width() - 104.0;
         let r = ui.add(egui::Slider::new(&mut g.angle_deg, -180.0..=180.0).show_value(false));
@@ -823,7 +823,7 @@ fn stops_editor(ui: &mut Ui, g: &mut Gradient, sel: &mut usize) -> (bool, bool) 
         ui.painter().rect_stroke(
             bar_rect,
             2.0,
-            Stroke::new(1.0, theme::CHROME_500),
+            Stroke::new(1.0, theme::chrome_500()),
             StrokeKind::Inside,
         );
         // Paradas
@@ -872,7 +872,7 @@ fn stops_editor(ui: &mut Ui, g: &mut Gradient, sel: &mut usize) -> (bool, bool) 
                 if selected {
                     theme::ACCENT
                 } else {
-                    Color32::WHITE
+                    theme::pick(Color32::WHITE, theme::chrome_400())
                 },
                 Stroke::NONE,
             ));
@@ -889,7 +889,7 @@ fn stops_editor(ui: &mut Ui, g: &mut Gradient, sel: &mut usize) -> (bool, bool) 
                     if selected {
                         theme::ACCENT
                     } else {
-                        Color32::WHITE
+                        theme::pick(Color32::WHITE, theme::chrome_400())
                     },
                 ),
                 StrokeKind::Inside,
@@ -928,7 +928,7 @@ fn stops_editor(ui: &mut Ui, g: &mut Gradient, sel: &mut usize) -> (bool, bool) 
             "Clic en la barra para añadir un color; arrastra los marcadores para moverlos.",
         )
         .small()
-        .color(theme::CHROME_400),
+        .color(theme::chrome_400()),
     );
     (changed, started)
 }

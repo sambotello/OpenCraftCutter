@@ -9,7 +9,7 @@ pub fn panel_rail(app: &mut OpenCraftCutterApp, ui: &mut egui::Ui) {
         .resizable(false)
         .frame(
             Frame::NONE
-                .fill(theme::CHROME_900)
+                .fill(theme::chrome_900())
                 .inner_margin(egui::Margin::symmetric(4, 6)),
         )
         .show(ui, |ui| {

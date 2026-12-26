@@ -159,7 +159,7 @@ pub fn section(app: &mut OpenCraftCutterApp, ui: &mut egui::Ui) {
     ui.label(
         RichText::new("Diseños grandes")
             .strong()
-            .color(theme::CHROME_100),
+            .color(theme::chrome_100()),
     );
     if let Some((k, n)) = app.current_part() {
         ui.horizontal(|ui| {
@@ -182,7 +182,7 @@ pub fn section(app: &mut OpenCraftCutterApp, ui: &mut egui::Ui) {
         ui.label(
             RichText::new("Solo se ve (y se corta) la parte elegida. Corta una, cambia el material y pasa a la siguiente.")
                 .small()
-                .color(theme::CHROME_300),
+                .color(theme::chrome_300()),
         );
         return;
     }
@@ -192,7 +192,7 @@ pub fn section(app: &mut OpenCraftCutterApp, ui: &mut egui::Ui) {
              unirlas al aplicarlo.",
         )
         .small()
-        .color(theme::CHROME_300),
+        .color(theme::chrome_300()),
     );
     let id = egui::Id::unique("parts_overlap");
     let mut overlap: f64 = ui.data(|d| d.get_temp(id)).unwrap_or(10.0);

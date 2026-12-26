@@ -727,7 +727,7 @@ fn options_menu(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     ui.set_min_width(280.0);
     let o: &mut SendOptions = &mut app.prefs.send_options;
     let head = |ui: &mut Ui, t: &str| {
-        ui.label(RichText::new(t).small().color(theme::CHROME_300));
+        ui.label(RichText::new(t).small().color(theme::chrome_300()));
     };
     head(ui, "Opciones de alimentación");
     radio(
@@ -784,7 +784,7 @@ fn options_menu(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     );
     ui.separator();
     if ui
-        .button(RichText::new("Restaurar materiales predeterminados").color(Color32::from_rgb(0xff, 0x9a, 0x7a)))
+        .button(RichText::new("Restaurar materiales predeterminados").color(theme::pick(Color32::from_rgb(0xff, 0x9a, 0x7a), Color32::from_rgb(0xa3, 0x3a, 0x12))))
         .on_hover_text("Recupera los valores de los materiales incluidos. Los materiales propios se conservan.")
         .clicked()
     {
@@ -807,35 +807,35 @@ fn machine_glyph(ui: &mut Ui) {
     p.rect(
         body,
         6.0,
-        theme::CHROME_200,
-        egui::Stroke::new(1.0, theme::CHROME_400),
+        theme::chrome_200(),
+        egui::Stroke::new(1.0, theme::chrome_400()),
         egui::StrokeKind::Inside,
     );
     let slot = egui::Rect::from_min_size(
         body.left_center() + egui::vec2(8.0, 3.0),
         egui::vec2(body.width() - 16.0, 3.0),
     );
-    p.rect_filled(slot, 1.0, theme::CHROME_500);
+    p.rect_filled(slot, 1.0, theme::chrome_500());
     let lid = egui::Rect::from_min_max(
         body.min + egui::vec2(4.0, -5.0),
         egui::pos2(body.max.x - 4.0, body.min.y + 2.0),
     );
-    p.rect_filled(lid, 4.0, theme::CHROME_100);
+    p.rect_filled(lid, 4.0, theme::chrome_100());
 }
 
 fn machine_card(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     Frame::NONE
-        .fill(theme::CHROME_800)
-        .stroke(egui::Stroke::new(1.0, theme::CHROME_600))
+        .fill(theme::chrome_800())
+        .stroke(egui::Stroke::new(1.0, theme::chrome_600()))
         .corner_radius(6.0)
         .inner_margin(8.0)
         .show(ui, |ui| {
             ui.horizontal(|ui| {
                 ui.label(mi::ICON_BLUETOOTH.rich_text().size(20.0).color(
                     if app.machine.connected.is_some() {
-                        theme::ACCENT
+                        theme::accent_text()
                     } else {
-                        theme::CHROME_300
+                        theme::chrome_300()
                     },
                 ))
                 .on_hover_text("Bluetooth");
@@ -844,13 +844,13 @@ fn machine_card(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                     let all = app.prefs.send_options.all_cutters;
                     egui::ComboBox::from_id_salt("send_machine")
                         .width(170.0)
-                        .selected_text(RichText::new(label).color(theme::CHROME_100))
+                        .selected_text(RichText::new(label).color(theme::chrome_100()))
                         .show_ui(ui, |ui| {
                             if !all {
                                 ui.label(
                                     RichText::new("No se ha detectado ninguna máquina.")
                                         .small()
-                                        .color(theme::CHROME_300),
+                                        .color(theme::chrome_300()),
                                 );
                             }
                             let current = app.doc.page.machine;
@@ -869,21 +869,21 @@ fn machine_card(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                         (Some(_), Some(st)) => (
                             st.name().to_string(),
                             match st {
-                                oc_cutter::gpgl::Status::Ready => Color32::from_rgb(0x5c, 0xd6, 0x7a),
-                                oc_cutter::gpgl::Status::Moving => theme::ACCENT,
-                                _ => Color32::from_rgb(0xff, 0xc1, 0x5e),
+                                oc_cutter::gpgl::Status::Ready => theme::ok(),
+                                oc_cutter::gpgl::Status::Moving => theme::accent_text(),
+                                _ => theme::warn(),
                             },
                         ),
-                        (Some(_), None) => ("Conectada".into(), Color32::from_rgb(0x5c, 0xd6, 0x7a)),
-                        (None, _) if m.searching => ("Buscando por Bluetooth…".into(), theme::CHROME_300),
-                        (None, _) => ("Sin conexión".into(), Color32::from_rgb(0xff, 0x6b, 0x6b)),
+                        (Some(_), None) => ("Conectada".into(), theme::ok()),
+                        (None, _) if m.searching => ("Buscando por Bluetooth…".into(), theme::chrome_300()),
+                        (None, _) => ("Sin conexión".into(), theme::error()),
                     };
                     ui.label(RichText::new(text).small().color(color));
                     if let Some((name, fw)) = &m.connected {
                         ui.label(
                             RichText::new(format!("{name} · {fw}"))
                                 .small()
-                                .color(theme::CHROME_300),
+                                .color(theme::chrome_300()),
                         );
                     }
                     let ctx = ui.ctx().clone();
@@ -1000,7 +1000,7 @@ fn material_picker(
                 Some(None) => "A medida".to_string(),
                 Some(Some(f)) => f.name().to_string(),
             };
-            ui.label(RichText::new(title).strong().color(theme::CHROME_100));
+            ui.label(RichText::new(title).strong().color(theme::chrome_100()));
             // Altura fija: el desplegable no cambia de tamaño al cambiar de categoría.
             let list_h = st.list_h;
             egui::ScrollArea::vertical()
@@ -1027,15 +1027,11 @@ fn material_picker(
                                 ui.close();
                             }
                             if m.actions_for(holder).is_empty() {
-                                ui.label(
-                                    mi::ICON_WARNING
-                                        .rich_text()
-                                        .color(Color32::from_rgb(0xff, 0xc1, 0x5e)),
-                                )
-                                .on_hover_text(format!(
-                                    "Sin ajustes para el {}",
-                                    holder.name().to_lowercase()
-                                ));
+                                ui.label(mi::ICON_WARNING.rich_text().color(theme::warn()))
+                                    .on_hover_text(format!(
+                                        "Sin ajustes para el {}",
+                                        holder.name().to_lowercase()
+                                    ));
                             }
                         });
                     }
@@ -1043,7 +1039,7 @@ fn material_picker(
                         ui.label(
                             RichText::new("Ningún material coincide.")
                                 .small()
-                                .color(theme::CHROME_300),
+                                .color(theme::chrome_300()),
                         );
                     }
                 });
@@ -1119,7 +1115,7 @@ fn tool_combo(
         let (icon, color, text) = match d {
             oc_cutter::gpgl::DetectedTool::Empty => (
                 mi::ICON_WARNING,
-                Color32::from_rgb(0xff, 0xa0, 0x3c),
+                theme::warn_tool(),
                 format!(
                     "Portaherramientas vacío: monta {}",
                     tool.name().to_lowercase()
@@ -1127,12 +1123,12 @@ fn tool_combo(
             ),
             _ if ok => (
                 mi::ICON_CHECK_CIRCLE,
-                Color32::from_rgb(0x5c, 0xd6, 0x7a),
+                theme::ok(),
                 format!("{} (detectada)", tool.name()),
             ),
             other => (
                 mi::ICON_WARNING,
-                Color32::from_rgb(0xff, 0xa0, 0x3c),
+                theme::warn_tool(),
                 format!("Detectada: {}; no sirve para esta acción", other.name()),
             ),
         };
@@ -1142,7 +1138,7 @@ fn tool_combo(
         );
         return;
     }
-    let warn = Color32::from_rgb(0xff, 0xa0, 0x3c);
+    let warn = theme::warn_tool();
     let text = if tools.is_empty() {
         RichText::new(format!(
             "{}  Ninguna herramienta compatible",
@@ -1164,7 +1160,7 @@ fn tool_combo(
             ui.label(
                 RichText::new("Esperando la conexión: elige la herramienta montada.")
                     .small()
-                    .color(theme::CHROME_300),
+                    .color(theme::chrome_300()),
             );
             for t in tools {
                 ui.selectable_value(tool, t, t.name());
@@ -1202,7 +1198,7 @@ fn inline_settings(
     let mut more = false;
     let mut create = false;
     ui.horizontal(|ui| {
-        ui.label(RichText::new("Modificar la configuración").color(theme::CHROME_100));
+        ui.label(RichText::new("Modificar la configuración").color(theme::chrome_100()));
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             more = ui
                 .add(
@@ -1227,7 +1223,7 @@ fn inline_settings(
                         holder.name().to_lowercase()
                     ))
                     .small()
-                    .color(theme::CHROME_300),
+                    .color(theme::chrome_300()),
                 )
                 .wrap(),
             );
@@ -1254,7 +1250,7 @@ fn inline_settings(
         ui.label(
             RichText::new(format!("Ajusta la cuchilla a mano en {}.", st.depth))
                 .small()
-                .color(Color32::from_rgb(0xff, 0xc1, 0x5e)),
+                .color(theme::warn()),
         );
     }
     let st = st.clamped();
@@ -1370,14 +1366,14 @@ fn holder_chip(ui: &mut Ui, selected: bool, h: Holder, text: &str) -> egui::Resp
     let mut b = egui::Button::new(RichText::new(text).color(if selected {
         Color32::WHITE
     } else {
-        theme::CHROME_300
+        theme::chrome_300()
     }))
     .stroke(egui::Stroke::new(
         1.0,
         c.gamma_multiply(if selected { 1.0 } else { 0.5 }),
     ));
     if selected {
-        b = b.fill(c.gamma_multiply(0.8));
+        b = b.fill(c.gamma_multiply(theme::pick(0.8, 1.0)));
     }
     ui.add(b)
 }
@@ -1395,7 +1391,7 @@ fn standard_mode(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     let h = app.canvas.send.holder_tab;
     ui.label(
         RichText::new(format!("{}: material, acción y herramienta", h.name()))
-            .color(theme::CHROME_300),
+            .color(theme::chrome_300()),
     );
     holder_setup(app, ui, h, if h == Holder::One { "std1" } else { "std2" });
     ui.add_space(8.0);
@@ -1404,7 +1400,7 @@ fn standard_mode(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             "Elige qué portaherramientas usa cada objeto con los botones bajo la vista previa.",
         )
         .small()
-        .color(theme::CHROME_300),
+        .color(theme::chrome_300()),
     );
 }
 
@@ -1432,7 +1428,7 @@ fn color_swatch(ui: &mut Ui, c: Color, selected: bool) -> egui::Response {
             if selected {
                 theme::ACCENT
             } else {
-                theme::CHROME_500
+                theme::chrome_500()
             },
         ),
         egui::StrokeKind::Inside,
@@ -1468,7 +1464,7 @@ fn color_mode(app: &mut OpenCraftCutterApp, ui: &mut Ui, by_fill: bool) {
         ui.label(
             RichText::new("No hay objetos que enviar.")
                 .small()
-                .color(theme::CHROME_300),
+                .color(theme::chrome_300()),
         );
         return;
     }
@@ -1488,7 +1484,7 @@ fn color_mode(app: &mut OpenCraftCutterApp, ui: &mut Ui, by_fill: bool) {
             .fill(if selected {
                 theme::ACCENT_SOFT
             } else {
-                theme::CHROME_800
+                theme::chrome_800()
             })
             .corner_radius(4.0)
             .inner_margin(egui::Margin::symmetric(6, 4));
@@ -1509,23 +1505,15 @@ fn color_mode(app: &mut OpenCraftCutterApp, ui: &mut Ui, by_fill: bool) {
                 ui.label(
                     RichText::new(color_name(*c))
                         .monospace()
-                        .color(theme::CHROME_200),
+                        .color(theme::chrome_200()),
                 );
                 if row.settings.is_some() {
-                    ui.label(
-                        mi::ICON_TUNE
-                            .rich_text()
-                            .color(Color32::from_rgb(0xff, 0xc1, 0x5e)),
-                    )
-                    .on_hover_text("Ajustes propios de este color");
+                    ui.label(mi::ICON_TUNE.rich_text().color(theme::warn()))
+                        .on_hover_text("Ajustes propios de este color");
                 }
                 if row.pause_after {
-                    ui.label(
-                        mi::ICON_PAUSE
-                            .rich_text()
-                            .color(Color32::from_rgb(0xff, 0xc1, 0x5e)),
-                    )
-                    .on_hover_text("La máquina se detiene al terminar este color");
+                    ui.label(mi::ICON_PAUSE.rich_text().color(theme::warn()))
+                        .on_hover_text("La máquina se detiene al terminar este color");
                 }
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     let (icon, tip) = if row.edge_only {
@@ -1684,7 +1672,7 @@ fn color_mode(app: &mut OpenCraftCutterApp, ui: &mut Ui, by_fill: bool) {
             "Clic en un color para ver sus ajustes; clic derecho para más opciones y pausas.",
         )
         .small()
-        .color(theme::CHROME_300),
+        .color(theme::chrome_300()),
     );
     if open_new {
         app.canvas.send.name_dialog = Some(NameDialog {
@@ -1709,7 +1697,7 @@ fn color_mode(app: &mut OpenCraftCutterApp, ui: &mut Ui, by_fill: bool) {
     };
     ui.horizontal(|ui| {
         color_swatch(ui, c, false);
-        ui.label(RichText::new(color_name(c)).color(theme::CHROME_100));
+        ui.label(RichText::new(color_name(c)).color(theme::chrome_100()));
         ui.label(RichText::new(row.holder.name()).color(holder_color(row.holder)));
     });
     let w = ui.available_width();
@@ -1792,7 +1780,7 @@ fn row_settings(
     let mut more = false;
     let mut create = false;
     ui.horizontal(|ui| {
-        ui.label(RichText::new("Modificar la configuración").color(theme::CHROME_100));
+        ui.label(RichText::new("Modificar la configuración").color(theme::chrome_100()));
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             more = ui
                 .add(
@@ -1811,7 +1799,7 @@ fn row_settings(
                 row.holder.name().to_lowercase()
             ))
             .small()
-            .color(theme::CHROME_300),
+            .color(theme::chrome_300()),
         );
         create = ui.button("Crear nuevo…").clicked();
         return (more, create);
@@ -1820,7 +1808,7 @@ fn row_settings(
         ui.label(
             RichText::new("Ajustes propios de este color (el material no cambia).")
                 .small()
-                .color(Color32::from_rgb(0xff, 0xc1, 0x5e)),
+                .color(theme::warn()),
         );
     }
     let show_blade = app.prefs.send_options.show_blade;
@@ -1838,7 +1826,7 @@ fn row_settings(
         ui.label(
             RichText::new(format!("Ajusta la cuchilla a mano en {}.", st.depth))
                 .small()
-                .color(Color32::from_rgb(0xff, 0xc1, 0x5e)),
+                .color(theme::warn()),
         );
     }
     let st = st.clamped();
@@ -1998,11 +1986,11 @@ impl OpenCraftCutterApp {
 }
 
 fn guide_text(ui: &mut Ui, text: &str) {
-    ui.add(egui::Label::new(RichText::new(text).color(theme::CHROME_200)).wrap());
+    ui.add(egui::Label::new(RichText::new(text).color(theme::chrome_200())).wrap());
 }
 
 fn guide_note(ui: &mut Ui, text: &str) {
-    ui.add(egui::Label::new(RichText::new(text).small().color(theme::CHROME_300)).wrap());
+    ui.add(egui::Label::new(RichText::new(text).small().color(theme::chrome_300())).wrap());
 }
 
 /// Puntos de progreso del asistente.
@@ -2015,9 +2003,9 @@ fn guide_dots(ui: &mut Ui, count: usize, current: usize) -> Option<usize> {
             let c = if i == current {
                 theme::ACCENT
             } else if i < current {
-                theme::CHROME_300
+                theme::chrome_300()
             } else {
-                theme::CHROME_600
+                theme::chrome_600()
             };
             ui.painter().circle_filled(rect.center(), 4.0, c);
             if r.clicked() && i < current {
@@ -2036,7 +2024,7 @@ fn guide_mode(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     ui.label(
         RichText::new(step.title())
             .size(16.0)
-            .color(theme::CHROME_100),
+            .color(theme::chrome_100()),
     );
     if let Some(i) = guide_dots(ui, steps.len(), idx) {
         app.canvas.send.guide_step = i;
@@ -2058,8 +2046,8 @@ fn guide_mode(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             let connected = app.machine.connected.clone();
             let searching = app.machine.searching;
             Frame::NONE
-                .fill(theme::CHROME_800)
-                .stroke(egui::Stroke::new(1.0, theme::CHROME_600))
+                .fill(theme::chrome_800())
+                .stroke(egui::Stroke::new(1.0, theme::chrome_600()))
                 .corner_radius(4.0)
                 .inner_margin(10.0)
                 .show(ui, |ui| {
@@ -2072,19 +2060,19 @@ fn guide_mode(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                                     "{}  {name}",
                                     <&str>::from(mi::ICON_BLUETOOTH)
                                 ))
-                                .color(theme::ACCENT),
+                                .color(theme::accent_text()),
                             );
                             guide_note(ui, &format!("Conectada · {fw}"));
                         }
                         None if searching => {
                             ui.label(
-                                RichText::new("Buscando por Bluetooth…").color(theme::CHROME_300),
+                                RichText::new("Buscando por Bluetooth…").color(theme::chrome_300()),
                             );
                         }
                         None => {
                             ui.label(
                                 RichText::new("No se ha encontrado ninguna máquina.")
-                                    .color(theme::CHROME_300),
+                                    .color(theme::chrome_300()),
                             );
                             guide_note(
                                 ui,
@@ -2422,7 +2410,7 @@ fn simulation_controls(app: &mut OpenCraftCutterApp, ui: &mut Ui, jobs: &[Job]) 
         Vec::new()
     };
     ui.horizontal(|ui| {
-        ui.label(RichText::new("Trabajos").color(theme::CHROME_100));
+        ui.label(RichText::new("Trabajos").color(theme::chrome_100()));
         if jobs.is_empty() {
             return;
         }
@@ -2431,7 +2419,7 @@ fn simulation_controls(app: &mut OpenCraftCutterApp, ui: &mut Ui, jobs: &[Job]) 
                 "· Tiempo estimado: {}",
                 send::format_duration(send::estimate_seconds(jobs))
             ))
-            .color(theme::CHROME_300),
+            .color(theme::chrome_300()),
         )
         .on_hover_text("Aproximado: depende de la máquina, del material y de las curvas.");
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -2503,7 +2491,7 @@ fn job_summary(ui: &mut Ui, jobs: &[Job]) {
         ui.label(
             RichText::new("No hay nada que enviar con estos ajustes.")
                 .small()
-                .color(theme::CHROME_300),
+                .color(theme::chrome_300()),
         );
         return;
     }
@@ -2514,7 +2502,7 @@ fn job_summary(ui: &mut Ui, jobs: &[Job]) {
             .map(|(p, c)| oc_core::replicate::polyline_length(p, *c))
             .sum();
         ui.horizontal(|ui| {
-            ui.label(RichText::new(format!("{}.", i + 1)).color(theme::CHROME_300));
+            ui.label(RichText::new(format!("{}.", i + 1)).color(theme::chrome_300()));
             ui.label(
                 RichText::new(format!("P{}", j.holder.number())).color(holder_color(j.holder)),
             );
@@ -2531,17 +2519,13 @@ fn job_summary(ui: &mut Ui, jobs: &[Job]) {
                 .wrap(),
             );
             if j.missing_settings {
-                ui.label(
-                    mi::ICON_WARNING
-                        .rich_text()
-                        .color(Color32::from_rgb(0xff, 0xc1, 0x5e)),
-                )
-                .on_hover_text(format!(
-                    "«{}» no tiene ajustes de «{}» para el {}: se usarán valores de partida.",
-                    j.material,
-                    j.action.name(),
-                    j.holder.name().to_lowercase()
-                ));
+                ui.label(mi::ICON_WARNING.rich_text().color(theme::warn()))
+                    .on_hover_text(format!(
+                        "«{}» no tiene ajustes de «{}» para el {}: se usarán valores de partida.",
+                        j.material,
+                        j.action.name(),
+                        j.holder.name().to_lowercase()
+                    ));
             }
         });
     }
@@ -2569,7 +2553,7 @@ fn editor_view(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     let mut add = false;
     let mut remove = false;
     Frame::NONE
-        .fill(theme::CHROME_800)
+        .fill(theme::chrome_800())
         .corner_radius(4.0)
         .inner_margin(4.0)
         .show(ui, |ui| {
@@ -2626,7 +2610,7 @@ fn editor_view(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                     ed.holder.name(),
                     if edited { " (editado)" } else { "" }
                 ))
-                .color(theme::CHROME_100),
+                .color(theme::chrome_100()),
             )
             .truncate(),
         );
@@ -2711,7 +2695,7 @@ fn editor_view(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                     "Este material no tiene acciones en este portaherramientas. Añade una con «+».",
                 )
                 .small()
-                .color(theme::CHROME_300),
+                .color(theme::chrome_300()),
             );
         }
     }
@@ -2800,7 +2784,7 @@ fn depth_dial(ui: &mut Ui, v: &mut u32, range: std::ops::RangeInclusive<u32>) {
     ui.horizontal(|ui| {
         ui.add_sized(
             [110.0, 20.0],
-            egui::Label::new(RichText::new("Profundidad").color(theme::CHROME_200)),
+            egui::Label::new(RichText::new("Profundidad").color(theme::chrome_200())),
         );
         let arrow =
             |ui: &mut Ui, icon: egui_material_icons::MaterialIcon, tip: &str, enabled: bool| {
@@ -2895,14 +2879,14 @@ fn depth_dial(ui: &mut Ui, v: &mut u32, range: std::ops::RangeInclusive<u32>) {
         p.rect_stroke(
             rect,
             4.0,
-            egui::Stroke::new(1.0, theme::CHROME_500),
+            egui::Stroke::new(1.0, theme::chrome_500()),
             egui::StrokeKind::Inside,
         );
         resp.on_hover_text("Nivel de profundidad de la cuchilla (1–10)");
         if arrow(ui, mi::ICON_CHEVRON_RIGHT, "Más profundidad", *v < hi) {
             *v += 1;
         }
-        ui.label(RichText::new(format!("Nivel {v}")).color(theme::CHROME_100));
+        ui.label(RichText::new(format!("Nivel {v}")).color(theme::chrome_100()));
     });
 }
 
@@ -2911,7 +2895,7 @@ fn slider_u32(ui: &mut Ui, label: &str, v: &mut u32, range: std::ops::RangeInclu
     ui.horizontal(|ui| {
         ui.add_sized(
             [110.0, 20.0],
-            egui::Label::new(RichText::new(label).color(theme::CHROME_200)),
+            egui::Label::new(RichText::new(label).color(theme::chrome_200())),
         );
         ui.spacing_mut().slider_width = (ui.available_width() - 64.0).max(60.0);
         ui.add(egui::Slider::new(v, range.clone()).show_value(false));
@@ -2924,7 +2908,7 @@ fn slider_mm(ui: &mut Ui, label: &str, v: &mut f64, max: f64) {
         ui.add_space(24.0);
         ui.add_sized(
             [86.0, 20.0],
-            egui::Label::new(RichText::new(label).color(theme::CHROME_200)),
+            egui::Label::new(RichText::new(label).color(theme::chrome_200())),
         );
         ui.spacing_mut().slider_width = (ui.available_width() - 84.0).max(50.0);
         ui.add(egui::Slider::new(v, 0.0..=max).show_value(false));
@@ -3034,7 +3018,7 @@ fn name_dialog(app: &mut OpenCraftCutterApp, ctx: &egui::Context) {
             ui.label(
                 RichText::new("La familia da valores de partida y sirve para filtrar la lista.")
                     .small()
-                    .color(theme::CHROME_300),
+                    .color(theme::chrome_300()),
             );
             ui.horizontal(|ui| {
                 cancel = ui.button("Cancelar").clicked();
@@ -3163,9 +3147,9 @@ fn mirror_control(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             format!("«{m}» se plancha: sin espejo el diseño quedará al revés en la prenda.")
         };
         ui.label(RichText::new(text).small().color(if on {
-            theme::CHROME_300
+            theme::chrome_300()
         } else {
-            Color32::from_rgb(0xfb, 0xbf, 0x24)
+            theme::warn_strong()
         }));
     }
     ui.add_space(4.0);
@@ -3195,7 +3179,7 @@ fn test_controls(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         ui.label(
             RichText::new("Haz clic en el tapete donde quieras la prueba.")
                 .small()
-                .color(theme::ACCENT),
+                .color(theme::accent_text()),
         );
     }
 
@@ -3268,7 +3252,7 @@ fn test_controls(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     let mut mark = None;
     for (i, a) in app.canvas.send.test_attempts.iter().enumerate().rev() {
         Frame::NONE
-            .fill(theme::CHROME_900)
+            .fill(theme::chrome_900())
             .corner_radius(4.0)
             .inner_margin(6.0)
             .show(ui, |ui| {
@@ -3277,7 +3261,7 @@ fn test_controls(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                 ui.label(
                     RichText::new(format!("{} · {}", a.material, a.action.name()))
                         .small()
-                        .color(theme::CHROME_300),
+                        .color(theme::chrome_300()),
                 );
                 ui.horizontal(|ui| {
                     for (res, icon) in [
@@ -3297,7 +3281,7 @@ fn test_controls(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                         }
                     }
                     if let Some(res) = a.result {
-                        ui.label(RichText::new(res.name()).small().color(theme::CHROME_200));
+                        ui.label(RichText::new(res.name()).small().color(theme::chrome_200()));
                     }
                     if a.result == Some(send::TestResult::Good)
                         && ui.small_button("Guardar como material").clicked()
@@ -3344,7 +3328,7 @@ fn history_window(app: &mut OpenCraftCutterApp, ctx: &egui::Context) {
                 ui.label(
                     RichText::new("Todavía no se ha cortado nada con cuchilla.")
                         .small()
-                        .color(theme::CHROME_300),
+                        .color(theme::chrome_300()),
                 );
             }
             let life = app.prefs.blade_life_m;
@@ -3358,7 +3342,7 @@ fn history_window(app: &mut OpenCraftCutterApp, ctx: &egui::Context) {
                         b.meters,
                         local_date(b.since).split(' ').next().unwrap_or_default()
                     ))
-                    .color(if worn { Color32::from_rgb(0xfb, 0xbf, 0x24) } else { theme::CHROME_100 }));
+                    .color(if worn { theme::warn_strong() } else { theme::chrome_100() }));
                     if ui.small_button("La he cambiado").clicked() {
                         changed = Some(i);
                     }
@@ -3381,7 +3365,7 @@ fn history_window(app: &mut OpenCraftCutterApp, ctx: &egui::Context) {
             ui.label(
                 RichText::new("Es solo un recordatorio: lo que dura una cuchilla depende mucho del material.")
                     .small()
-                    .color(theme::CHROME_300),
+                    .color(theme::chrome_300()),
             );
             ui.separator();
             ui.horizontal(|ui| {
@@ -3399,13 +3383,13 @@ fn history_window(app: &mut OpenCraftCutterApp, ctx: &egui::Context) {
                 ui.label(
                     RichText::new("Aquí aparecerá cada envío a la máquina con sus ajustes.")
                         .small()
-                        .color(theme::CHROME_300),
+                        .color(theme::chrome_300()),
                 );
             }
             egui::ScrollArea::vertical().max_height(300.0).show(ui, |ui| {
                 for e in &app.prefs.history {
                     Frame::NONE
-                        .fill(theme::CHROME_900)
+                        .fill(theme::chrome_900())
                         .corner_radius(4.0)
                         .inner_margin(6.0)
                         .show(ui, |ui| {
@@ -3437,7 +3421,7 @@ fn history_window(app: &mut OpenCraftCutterApp, ctx: &egui::Context) {
                                         if st.passes == 1 { "" } else { "s" }
                                     ))
                                     .small()
-                                    .color(theme::CHROME_200),
+                                    .color(theme::chrome_200()),
                                 );
                             }
                             let mut tail = format!(
@@ -3448,7 +3432,7 @@ fn history_window(app: &mut OpenCraftCutterApp, ctx: &egui::Context) {
                             if let Some(oc_core::usage::JobResult::Failed(m)) = &e.result {
                                 tail += &format!(" · {m}");
                             }
-                            ui.label(RichText::new(tail).small().color(theme::CHROME_300));
+                            ui.label(RichText::new(tail).small().color(theme::chrome_300()));
                         });
                 }
             });
@@ -3472,7 +3456,7 @@ fn help_window(app: &mut OpenCraftCutterApp, ctx: &egui::Context) {
                 "Prueba con otro cable o puerto USB.",
             ] {
                 ui.horizontal_wrapped(|ui| {
-                    ui.label(mi::ICON_CHECK.rich_text().color(theme::ACCENT));
+                    ui.label(mi::ICON_CHECK.rich_text().color(theme::accent_text()));
                     ui.label(tip);
                 });
             }
@@ -3484,12 +3468,12 @@ fn footer(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     let ctx = ui.ctx().clone();
     if !app.canvas.send.hide_banner {
         Frame::NONE
-            .fill(Color32::from_rgb(0x1c, 0x3d, 0x4a))
+            .fill(theme::info_bg())
             .corner_radius(4.0)
             .inner_margin(6.0)
             .show(ui, |ui| {
                 ui.horizontal(|ui| {
-                    ui.label(mi::ICON_INFO.rich_text().color(theme::ACCENT));
+                    ui.label(mi::ICON_INFO.rich_text().color(theme::accent_text()));
                     if ui.link("Haz clic aquí").clicked() {
                         app.canvas.send.show_help = true;
                     }
@@ -3589,18 +3573,14 @@ fn footer(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     };
     for why in warnings {
         Frame::NONE
-            .fill(Color32::from_rgb(0x4a, 0x3a, 0x12))
+            .fill(theme::warn_bg())
             .corner_radius(4.0)
             .inner_margin(8.0)
             .show(ui, |ui| {
                 ui.set_width(ui.available_width());
                 ui.horizontal_wrapped(|ui| {
-                    ui.label(
-                        mi::ICON_WARNING
-                            .rich_text()
-                            .color(Color32::from_rgb(0xfb, 0xbf, 0x24)),
-                    );
-                    ui.label(RichText::new(why).color(theme::CHROME_100));
+                    ui.label(mi::ICON_WARNING.rich_text().color(theme::warn_strong()));
+                    ui.label(RichText::new(why).color(theme::chrome_100()));
                 });
             });
         ui.add_space(6.0);
@@ -3609,9 +3589,13 @@ fn footer(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     if ui
         .add_enabled(
             ready && nothing.is_none(),
-            egui::Button::new(RichText::new("ENVIAR").color(theme::CHROME_100).size(16.0))
-                .fill(theme::ACCENT_STRONG)
-                .min_size(egui::vec2(w, 36.0)),
+            egui::Button::new(
+                RichText::new("ENVIAR")
+                    .color(theme::chrome_100())
+                    .size(16.0),
+            )
+            .fill(theme::ACCENT_STRONG)
+            .min_size(egui::vec2(w, 36.0)),
         )
         .on_disabled_hover_text(nothing.unwrap_or_else(|| {
             app.machine
@@ -3627,7 +3611,7 @@ fn footer(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         .not_ready_reason()
         .filter(|_| app.machine.connected.is_some())
     {
-        ui.label(RichText::new(r).small().color(theme::CHROME_300));
+        ui.label(RichText::new(r).small().color(theme::chrome_300()));
     }
 }
 
@@ -3639,7 +3623,7 @@ pub fn send_panel(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         .resizable(false)
         .frame(
             Frame::NONE
-                .fill(theme::CHROME_900)
+                .fill(theme::chrome_900())
                 .inner_margin(egui::Margin::same(12)),
         )
         .show(ui, |ui| {
@@ -3650,7 +3634,7 @@ pub fn send_panel(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             egui::Panel::bottom("send_footer")
                 .frame(
                     Frame::NONE
-                        .fill(theme::CHROME_900)
+                        .fill(theme::chrome_900())
                         .inner_margin(egui::Margin::symmetric(0, 8)),
                 )
                 .show(ui, |ui| footer(app, ui));

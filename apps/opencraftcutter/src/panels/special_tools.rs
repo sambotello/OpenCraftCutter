@@ -67,11 +67,11 @@ fn tool_of(tab: Tab) -> Option<Tool> {
 }
 
 fn hint(ui: &mut Ui, text: &str) {
-    ui.label(RichText::new(text).color(theme::CHROME_200));
+    ui.label(RichText::new(text).color(theme::chrome_200()));
 }
 
 fn heading(ui: &mut Ui, text: &str) {
-    ui.label(RichText::new(text).size(14.5).color(theme::CHROME_100));
+    ui.label(RichText::new(text).size(14.5).color(theme::chrome_100()));
 }
 
 fn wide_button(ui: &mut Ui, icon: MaterialIcon, text: &str, enabled: bool) -> bool {
@@ -137,7 +137,7 @@ fn pattern_row(ui: &mut Ui, current: Pattern, enabled: bool) -> Option<Pattern> 
                     ui.painter(),
                     egui::Rect::from_center_size(rect.center(), EVec2::splat(22.0)),
                     pat,
-                    theme::CHROME_500,
+                    theme::chrome_500(),
                 );
                 continue;
             }
@@ -145,20 +145,20 @@ fn pattern_row(ui: &mut Ui, current: Pattern, enabled: bool) -> Option<Pattern> 
                 ui.painter().rect_filled(
                     egui::Rect::from_center_size(rect.center(), EVec2::splat(36.0)),
                     6.0,
-                    theme::CHROME_900,
+                    theme::chrome_900(),
                 );
             } else if resp.hovered() {
                 ui.painter().rect_filled(
                     egui::Rect::from_center_size(rect.center(), EVec2::splat(36.0)),
                     6.0,
-                    theme::CHROME_700,
+                    theme::chrome_700(),
                 );
             }
             pattern_glyph(
                 ui.painter(),
                 egui::Rect::from_center_size(rect.center(), EVec2::splat(22.0)),
                 pat,
-                Color32::WHITE,
+                theme::strong(),
             );
             if resp.clicked() && pat != current {
                 out = Some(pat);
@@ -171,7 +171,7 @@ fn pattern_row(ui: &mut Ui, current: Pattern, enabled: bool) -> Option<Pattern> 
 fn slider(ui: &mut Ui, label: &str, enabled: bool, add: impl FnOnce(&mut Ui) -> bool) -> bool {
     let mut changed = false;
     ui.add_enabled_ui(enabled, |ui| {
-        ui.label(RichText::new(label).color(theme::CHROME_200));
+        ui.label(RichText::new(label).color(theme::chrome_200()));
         ui.horizontal(|ui| {
             ui.spacing_mut().slider_width = (ui.available_width() - 112.0).max(60.0);
             changed = add(ui);
@@ -485,7 +485,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                 ui.label(
                     RichText::new("Selecciona una o más formas.")
                         .small()
-                        .color(theme::CHROME_400),
+                        .color(theme::chrome_400()),
                 );
             }
         }
@@ -568,7 +568,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                     }
                 }
             });
-            ui.label(RichText::new("La cuchilla (soporte 1) marca el contorno y la herramienta de relieve (soporte 2) presiona por dentro.").small().color(theme::CHROME_400));
+            ui.label(RichText::new("La cuchilla (soporte 1) marca el contorno y la herramienta de relieve (soporte 2) presiona por dentro.").small().color(theme::chrome_400()));
         }
         Tab::LeatherPunch => {
             heading(ui, "Punzón de cuero");
@@ -581,28 +581,28 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                 "Convierte una línea en perforaciones con el botón «Añadir puntos de perforación». El círculo azul muestra el radio del orificio de perforación.",
             );
             ui.horizontal(|ui| {
-                ui.label(RichText::new("Tamaño del punzón").color(theme::CHROME_200));
+                ui.label(RichText::new("Tamaño del punzón").color(theme::chrome_200()));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     for i in (0..special::PUNCH_SIZES.len()).rev() {
                         let d = special::PUNCH_SIZES[i];
                         let (rect, resp) =
                             ui.allocate_exact_size(EVec2::new(48.0, 44.0), Sense::click());
                         if st.punch_size == i {
-                            ui.painter().rect_filled(rect, 6.0, theme::CHROME_900);
+                            ui.painter().rect_filled(rect, 6.0, theme::chrome_900());
                         } else if resp.hovered() {
-                            ui.painter().rect_filled(rect, 6.0, theme::CHROME_700);
+                            ui.painter().rect_filled(rect, 6.0, theme::chrome_700());
                         }
                         ui.painter().circle_stroke(
                             rect.center() - EVec2::new(0.0, 8.0),
                             2.0 + d as f32 * 1.3,
-                            EStroke::new(1.4, Color32::WHITE),
+                            EStroke::new(1.4, theme::strong()),
                         );
                         ui.painter().text(
                             rect.center_bottom() - EVec2::new(0.0, 4.0),
                             egui::Align2::CENTER_BOTTOM,
                             format!("{} mm", d),
                             egui::FontId::proportional(11.5),
-                            theme::CHROME_100,
+                            theme::chrome_100(),
                         );
                         if resp.clicked() {
                             st.punch_size = i;
@@ -683,7 +683,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             ui.horizontal_wrapped(|ui| {
                 ui.label(
                     RichText::new("Tienes más información sobre la serie Alta en")
-                        .color(theme::CHROME_200),
+                        .color(theme::chrome_200()),
                 );
                 ui.hyperlink_to(
                     "www.Silhouette101.com/alta",

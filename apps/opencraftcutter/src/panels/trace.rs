@@ -102,7 +102,7 @@ fn settings_for(
 }
 
 fn pct_slider(ui: &mut Ui, label: &str, value: &mut f64) {
-    ui.label(RichText::new(label).color(theme::CHROME_200));
+    ui.label(RichText::new(label).color(theme::chrome_200()));
     ui.horizontal(|ui| {
         ui.spacing_mut().slider_width = ui.available_width() - 104.0;
         ui.add(egui::Slider::new(value, 0.0..=100.0).show_value(false));
@@ -122,7 +122,7 @@ fn filter_row(ui: &mut Ui, label: &str, on: &mut bool, value: &mut f32, max: f32
         .on_hover_text(tip);
     ui.add_enabled_ui(*on, |ui| {
         ui.horizontal(|ui| {
-            ui.label(RichText::new("Valor").color(theme::CHROME_200));
+            ui.label(RichText::new("Valor").color(theme::chrome_200()));
             ui.spacing_mut().slider_width = ui.available_width() - 70.0;
             ui.add(egui::Slider::new(value, 0.0..=max).show_value(false));
             ui.add(
@@ -169,7 +169,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         ui.label(
             RichText::new("Selecciona una imagen. Impórtala con Archivo → Importar imagen…")
                 .small()
-                .color(theme::CHROME_300),
+                .color(theme::chrome_300()),
         );
         if ui.button("Importar imagen…").clicked() {
             let ctx = ui.ctx().clone();
@@ -222,72 +222,76 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     pct_slider(ui, "Umbral de eliminación de manchas", &mut ps.speckle_pct);
 
     // 4. Avanzado
-    egui::CollapsingHeader::new(RichText::new("Avanzado").strong().color(theme::CHROME_100))
-        // Depuración: OPENCRAFTCUTTER_DEBUG_OPEN=1 lo abre al arrancar (capturas de la interfaz).
-        .default_open(
-            cfg!(debug_assertions) && std::env::var_os("OPENCRAFTCUTTER_DEBUG_OPEN").is_some(),
-        )
-        .show(ui, |ui| {
-            ui.spacing_mut().item_spacing = egui::vec2(8.0, 9.0);
-            filter_row(
-                ui,
-                "Filtro de paso alto",
-                &mut ps.high_pass_on,
-                &mut ps.high_pass,
-                20.0,
-                "Realza los bordes: útil en fotos o imágenes con degradados",
-            );
-            filter_row(
-                ui,
-                "Filtro de paso bajo",
-                &mut ps.low_pass_on,
-                &mut ps.low_pass,
-                10.0,
-                "Suaviza el ruido antes de aplicar el umbral",
-            );
-            ui.horizontal(|ui| {
-                ui.label(RichText::new("Escala").color(theme::CHROME_200));
-                ui.spacing_mut().slider_width = ui.available_width() - 70.0;
-                ui.add(egui::Slider::new(&mut ps.scale, 1..=10).show_value(false))
-                    .on_hover_text("Amplía la imagen antes de trazar: curvas más finas, más lento");
-                ui.add(egui::DragValue::new(&mut ps.scale).range(1..=10));
-            });
-            ui.label(RichText::new("Calidad del trazo").color(theme::CHROME_200));
-            ui.horizontal(|ui| {
-                ui.label(RichText::new("Baja").small().color(theme::CHROME_300));
-                ui.spacing_mut().slider_width = ui.available_width() - 40.0;
-                ui.add(egui::Slider::new(&mut ps.quality, 0..=4).show_value(false))
-                    .on_hover_text("Más calidad sigue mejor los detalles, con más nodos");
-                ui.label(RichText::new("Máx").small().color(theme::CHROME_300));
-            });
-            ui.label(RichText::new("Vista previa del trazado").color(theme::CHROME_200));
-            ui.horizontal(|ui| {
-                let w = (ui.available_width() - 8.0) / 2.0;
-                for (outline, text) in [(false, "Relleno sólido"), (true, "Contorneadas")] {
-                    if ui
-                        .add(
-                            egui::Button::selectable(ps.outline_preview == outline, text)
-                                .frame(true)
-                                .min_size(egui::vec2(w, 26.0)),
-                        )
-                        .clicked()
-                    {
-                        ps.outline_preview = outline;
-                    }
-                }
-            });
-            ui.separator();
-            ui.checkbox(&mut ps.invert, "Invertir (trazar lo claro)");
-            ui.checkbox(&mut ps.color, "Por colores (una forma por color)");
-            ui.checkbox(&mut ps.smooth, "Suavizar curvas");
-            super::row(ui, "Ángulo de esquina", |ui| {
-                ui.add(
-                    egui::DragValue::new(&mut ps.corner)
-                        .range(0..=180)
-                        .suffix(" °"),
-                );
-            });
+    egui::CollapsingHeader::new(
+        RichText::new("Avanzado")
+            .strong()
+            .color(theme::chrome_100()),
+    )
+    // Depuración: OPENCRAFTCUTTER_DEBUG_OPEN=1 lo abre al arrancar (capturas de la interfaz).
+    .default_open(
+        cfg!(debug_assertions) && std::env::var_os("OPENCRAFTCUTTER_DEBUG_OPEN").is_some(),
+    )
+    .show(ui, |ui| {
+        ui.spacing_mut().item_spacing = egui::vec2(8.0, 9.0);
+        filter_row(
+            ui,
+            "Filtro de paso alto",
+            &mut ps.high_pass_on,
+            &mut ps.high_pass,
+            20.0,
+            "Realza los bordes: útil en fotos o imágenes con degradados",
+        );
+        filter_row(
+            ui,
+            "Filtro de paso bajo",
+            &mut ps.low_pass_on,
+            &mut ps.low_pass,
+            10.0,
+            "Suaviza el ruido antes de aplicar el umbral",
+        );
+        ui.horizontal(|ui| {
+            ui.label(RichText::new("Escala").color(theme::chrome_200()));
+            ui.spacing_mut().slider_width = ui.available_width() - 70.0;
+            ui.add(egui::Slider::new(&mut ps.scale, 1..=10).show_value(false))
+                .on_hover_text("Amplía la imagen antes de trazar: curvas más finas, más lento");
+            ui.add(egui::DragValue::new(&mut ps.scale).range(1..=10));
         });
+        ui.label(RichText::new("Calidad del trazo").color(theme::chrome_200()));
+        ui.horizontal(|ui| {
+            ui.label(RichText::new("Baja").small().color(theme::chrome_300()));
+            ui.spacing_mut().slider_width = ui.available_width() - 40.0;
+            ui.add(egui::Slider::new(&mut ps.quality, 0..=4).show_value(false))
+                .on_hover_text("Más calidad sigue mejor los detalles, con más nodos");
+            ui.label(RichText::new("Máx").small().color(theme::chrome_300()));
+        });
+        ui.label(RichText::new("Vista previa del trazado").color(theme::chrome_200()));
+        ui.horizontal(|ui| {
+            let w = (ui.available_width() - 8.0) / 2.0;
+            for (outline, text) in [(false, "Relleno sólido"), (true, "Contorneadas")] {
+                if ui
+                    .add(
+                        egui::Button::selectable(ps.outline_preview == outline, text)
+                            .frame(true)
+                            .min_size(egui::vec2(w, 26.0)),
+                    )
+                    .clicked()
+                {
+                    ps.outline_preview = outline;
+                }
+            }
+        });
+        ui.separator();
+        ui.checkbox(&mut ps.invert, "Invertir (trazar lo claro)");
+        ui.checkbox(&mut ps.color, "Por colores (una forma por color)");
+        ui.checkbox(&mut ps.smooth, "Suavizar curvas");
+        super::row(ui, "Ángulo de esquina", |ui| {
+            ui.add(
+                egui::DragValue::new(&mut ps.corner)
+                    .range(0..=180)
+                    .suffix(" °"),
+            );
+        });
+    });
 
     // Vista previa del umbral sobre la imagen
     if let Some(img) = &image {
@@ -361,7 +365,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     ui.label(
         RichText::new("En amarillo, lo que se trazará con el umbral actual.")
             .small()
-            .color(theme::CHROME_400),
+            .color(theme::chrome_400()),
     );
 
     if let (Some(act), Some(img)) = (action, image) {

@@ -103,7 +103,7 @@ fn page_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                         last_group = mm.group;
                         ui.separator();
                         if let Some(t) = mm.group.title() {
-                            ui.label(RichText::new(t).size(13.5).color(theme::CHROME_100));
+                            ui.label(RichText::new(t).size(13.5).color(theme::chrome_100()));
                         }
                     }
                     if ui
@@ -282,9 +282,9 @@ fn page_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             let text = egui::RichText::new(format!("{}  {label}", <&str>::from(icon)))
                 .strong()
                 .color(if selected {
-                    theme::CHROME_950
+                    theme::ON_ACCENT
                 } else {
-                    theme::CHROME_100
+                    theme::chrome_100()
                 });
             if ui
                 .add_sized([w2, 28.0], egui::Button::selectable(selected, text))
@@ -301,7 +301,7 @@ fn page_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
     ui.add_space(2.0);
     ui.separator();
     ui.add_space(2.0);
-    ui.label(RichText::new("Transparencia").color(theme::CHROME_200));
+    ui.label(RichText::new("Transparencia").color(theme::chrome_200()));
     let mut t = page.page_transparency * 100.0;
     ui.horizontal(|ui| {
         ui.spacing_mut().slider_width = ui.available_width() - 104.0;
@@ -346,7 +346,7 @@ fn page_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                 ui.set_width(super::LABEL_COLUMN_WIDTH);
                 ui.add(
                     egui::Label::new(
-                        RichText::new("Rotar previsualización").color(theme::CHROME_200),
+                        RichText::new("Rotar previsualización").color(theme::chrome_200()),
                     )
                     .wrap(),
                 );
@@ -375,7 +375,7 @@ fn page_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         app.doc.page = page;
     }
     let _ = Color32::WHITE;
-    let _ = theme::CHROME_300;
+    let _ = theme::chrome_300();
 }
 
 fn grid_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
@@ -405,7 +405,7 @@ fn grid_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         ),
     );
     ui.add_space(2.0);
-    ui.label(RichText::new("Tolerancia").color(theme::CHROME_200));
+    ui.label(RichText::new("Tolerancia").color(theme::chrome_200()));
     let mut tol = unit.from_mm(page.snap_tolerance_mm);
     ui.horizontal(|ui| {
         ui.spacing_mut().slider_width = ui.available_width() - 104.0;
@@ -431,7 +431,7 @@ fn grid_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         RichText::new("Ajustes de cuadrícula")
             .strong()
             .size(13.0)
-            .color(theme::CHROME_100),
+            .color(theme::chrome_100()),
     )
     .default_open(true)
     .show(ui, |ui| {
@@ -448,9 +448,9 @@ fn grid_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                 let text = RichText::new(format!("{}  {label}", <&str>::from(icon)))
                     .strong()
                     .color(if selected {
-                        theme::CHROME_950
+                        theme::ON_ACCENT
                     } else {
-                        theme::CHROME_100
+                        theme::chrome_100()
                     });
                 if ui
                     .add_sized([w2, 28.0], egui::Button::selectable(selected, text))
@@ -461,7 +461,7 @@ fn grid_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             }
         });
         // 9. Espaciado
-        ui.label(RichText::new("Espaciado").color(theme::CHROME_200));
+        ui.label(RichText::new("Espaciado").color(theme::chrome_200()));
         let mut sp = unit.from_mm(page.grid_spacing_mm);
         ui.horizontal(|ui| {
             ui.spacing_mut().slider_width = ui.available_width() - 104.0;
@@ -479,7 +479,7 @@ fn grid_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
         });
         page.grid_spacing_mm = unit.to_mm(sp);
         // 10. Divisiones
-        ui.label(RichText::new("Divisiones").color(theme::CHROME_200));
+        ui.label(RichText::new("Divisiones").color(theme::chrome_200()));
         ui.horizontal(|ui| {
             ui.spacing_mut().slider_width = ui.available_width() - 104.0;
             ui.add(egui::Slider::new(&mut page.grid_divisions, 1..=10).show_value(false));
@@ -493,9 +493,9 @@ fn grid_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             {
                 let selected = secondary == is_secondary;
                 let text = RichText::new(label).color(if selected {
-                    theme::CHROME_950
+                    theme::ON_ACCENT
                 } else {
-                    theme::CHROME_100
+                    theme::chrome_100()
                 });
                 if ui
                     .add_sized([w2, 26.0], egui::Button::selectable(selected, text))
@@ -532,7 +532,7 @@ fn grid_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
             }
         });
         ui.horizontal(|ui| {
-            ui.label(RichText::new("HEX").small().color(theme::CHROME_300));
+            ui.label(RichText::new("HEX").small().color(theme::chrome_300()));
             let hex_id = egui::Id::unique(("grid_hex", secondary));
             let mut hex: String = ui
                 .data(|d| d.get_temp(hex_id))
@@ -586,7 +586,7 @@ pub fn page_guide_window(app: &mut OpenCraftCutterApp, ctx: &egui::Context) {
         ];
         for (title, body) in items {
             ui.label(RichText::new(title).strong());
-            ui.label(RichText::new(body).color(theme::CHROME_300));
+            ui.label(RichText::new(body).color(theme::chrome_300()));
             ui.add_space(6.0);
         }
     });

@@ -695,6 +695,7 @@ impl eframe::App for OpenCraftCutterApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
         let ctx = &ctx;
+        theme::sync(ctx);
         ctx.send_viewport_cmd(egui::ViewportCommand::Title(self.window_title()));
         // Cierre de la ventana con cambios sin guardar en cualquier pestaña.
         if ctx.input(|i| i.viewport().close_requested()) {
@@ -779,7 +780,7 @@ impl eframe::App for OpenCraftCutterApp {
                 crate::shell::tool_rail(self, ui);
                 crate::shell::panel_rail(self, ui);
                 egui::CentralPanel::default()
-                    .frame(egui::Frame::NONE.fill(theme::CHROME_700))
+                    .frame(egui::Frame::NONE.fill(theme::stage()))
                     .show(ui, |ui| {
                         crate::canvas::show(self, ui);
                         crate::panels::show_floating(self, ui);
@@ -788,7 +789,7 @@ impl eframe::App for OpenCraftCutterApp {
             Workspace::Send => {
                 crate::shell::send_panel(self, ui);
                 egui::CentralPanel::default()
-                    .frame(egui::Frame::NONE.fill(theme::CHROME_700))
+                    .frame(egui::Frame::NONE.fill(theme::stage()))
                     .show(ui, |ui| crate::canvas::show(self, ui));
             }
             Workspace::Library => crate::shell::library_workspace(self, ui),

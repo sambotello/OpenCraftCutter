@@ -89,7 +89,7 @@ fn label_cell(ui: &mut Ui, text: &str) {
         egui::Layout::left_to_right(egui::Align::Center),
         |ui| {
             ui.set_width(LABEL_W);
-            ui.label(RichText::new(text).color(theme::CHROME_200));
+            ui.label(RichText::new(text).color(theme::chrome_200()));
         },
     );
 }
@@ -100,14 +100,14 @@ fn glyph_button(ui: &mut Ui, icon: MaterialIcon, label: &str, tip: &str) -> bool
     let resp = resp.on_hover_text(tip);
     let enabled = ui.is_enabled();
     let color = if !enabled {
-        theme::CHROME_500
+        theme::chrome_500()
     } else if resp.hovered() {
-        Color32::WHITE
+        theme::strong()
     } else {
-        theme::CHROME_200
+        theme::chrome_200()
     };
     if enabled && resp.hovered() {
-        ui.painter().rect_filled(rect, 4.0, theme::CHROME_700);
+        ui.painter().rect_filled(rect, 4.0, theme::chrome_700());
     }
     let icon_y = if label.is_empty() { 0.0 } else { 6.0 };
     ui.painter().text(
@@ -180,7 +180,7 @@ fn wide_button(ui: &mut Ui, text: &str, enabled: bool) -> bool {
 }
 
 fn hint(ui: &mut Ui, text: &str) {
-    ui.label(RichText::new(text).small().color(theme::CHROME_400));
+    ui.label(RichText::new(text).small().color(theme::chrome_400()));
 }
 
 pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
@@ -334,12 +334,12 @@ fn custom_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui, shapes: &[Shape], st: &
     let unit = app.doc.page.unit;
     let suffix = format!(" {}", unit.label());
     section(ui, "Número de copias");
-    ui.label(RichText::new("Número").color(theme::CHROME_200));
+    ui.label(RichText::new("Número").color(theme::chrome_200()));
     let mut n = st.copies as f64;
     if slider_field(ui, &mut n, 1.0..=100.0, "", 0) {
         st.copies = n.round().max(1.0) as usize;
     }
-    ui.label(RichText::new("Situar cada copia").color(theme::CHROME_200));
+    ui.label(RichText::new("Situar cada copia").color(theme::chrome_200()));
     ui.horizontal(|ui| {
         let w = ((ui.available_width() - 5.0 * ui.spacing().item_spacing.x) / 6.0).max(30.0);
         for (place, icon, tip) in [
@@ -373,7 +373,7 @@ fn custom_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui, shapes: &[Shape], st: &
             ("Desplazamiento X", &mut st.offset_x, pw),
             ("Desplazamiento Y", &mut st.offset_y, ph),
         ] {
-            ui.label(RichText::new(label).color(theme::CHROME_200));
+            ui.label(RichText::new(label).color(theme::chrome_200()));
             let mut shown = unit.from_mm(*v);
             if slider_field(
                 ui,
@@ -386,7 +386,7 @@ fn custom_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui, shapes: &[Shape], st: &
             }
         }
     }
-    ui.label(RichText::new("Giro de cada copia").color(theme::CHROME_200));
+    ui.label(RichText::new("Giro de cada copia").color(theme::chrome_200()));
     ui.horizontal(|ui| {
         angle_preview(ui, st.angle);
         ui.vertical(|ui| {
@@ -426,7 +426,7 @@ fn angle_preview(ui: &mut Ui, angle: f64) {
     p.rect_stroke(
         rect,
         3.0,
-        EStroke::new(1.0, theme::CHROME_500),
+        EStroke::new(1.0, theme::chrome_500()),
         StrokeKind::Inside,
     );
     let c = rect.center();
@@ -497,9 +497,9 @@ fn path_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui, shapes: &[Shape], st: &mu
     ui.separator();
     section(ui, "Ángulo");
     ui.checkbox(&mut st.perpendicular, "Perpendicular");
-    ui.label(RichText::new("Ángulo de inicio").color(theme::CHROME_200));
+    ui.label(RichText::new("Ángulo de inicio").color(theme::chrome_200()));
     slider_field(ui, &mut st.start_angle, -180.0..=180.0, " °", 1);
-    ui.label(RichText::new("Incrementar ángulo").color(theme::CHROME_200));
+    ui.label(RichText::new("Incrementar ángulo").color(theme::chrome_200()));
     slider_field(ui, &mut st.angle_step, -180.0..=180.0, " °", 1);
     ui.add_space(4.0);
     ui.separator();
@@ -509,7 +509,7 @@ fn path_tab(app: &mut OpenCraftCutterApp, ui: &mut Ui, shapes: &[Shape], st: &mu
         ("Posición de inicio", &mut st.start),
         ("Longitud de sección (0 = toda)", &mut st.section),
     ] {
-        ui.label(RichText::new(label).color(theme::CHROME_200));
+        ui.label(RichText::new(label).color(theme::chrome_200()));
         let mut shown = unit.from_mm(*v).min(max);
         if slider_field(ui, &mut shown, 0.0..=max, &suffix, unit.decimals()) {
             *v = unit.to_mm(shown);

@@ -80,7 +80,7 @@ pub fn show(app: &mut OpenCraftCutterApp, ui: &mut Ui) {
                 }
                 let label =
                     ui.add(egui::Label::new(format!("{name}  ")).sense(egui::Sense::click()));
-                ui.label(RichText::new(kind).small().color(theme::CHROME_300));
+                ui.label(RichText::new(kind).small().color(theme::chrome_300()));
                 // Doble clic en el nombre: renombrar.
                 if label.double_clicked() {
                     app.doc.selected = vec![id];
@@ -148,15 +148,18 @@ fn state_button(
     tip_on: &str,
     tip_off: &str,
 ) -> bool {
-    const AMBER: egui::Color32 = egui::Color32::from_rgb(0xff, 0xb3, 0x2e);
+    let amber = theme::pick(
+        egui::Color32::from_rgb(0xff, 0xb3, 0x2e),
+        egui::Color32::from_rgb(0x8f, 0x53, 0x00),
+    );
     let (icon, color, fill) = if active {
         (
             on,
-            AMBER,
+            amber,
             egui::Color32::from_rgba_unmultiplied(0xff, 0xb3, 0x2e, 40),
         )
     } else {
-        (off, theme::CHROME_500, egui::Color32::TRANSPARENT)
+        (off, theme::chrome_500(), egui::Color32::TRANSPARENT)
     };
     ui.add(
         egui::Button::new(icon.rich_text().size(16.0).color(color))
