@@ -37,8 +37,8 @@ fn main() {
     );
     for p in out.pixels_mut() {
         // Imagen original atenuada de fondo.
-        for c in 0..3 {
-            p.0[c] = 255 - (255 - p.0[c]) / 4;
+        for c in p.0.iter_mut().take(3) {
+            *c = 255 - (255 - *c) / 4;
         }
         p.0[3] = 255;
     }
